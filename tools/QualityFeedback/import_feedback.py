@@ -445,6 +445,8 @@ def merge_corpora(corpora, output):
     roots = sorted({Path(path).resolve(strict=True) for path in corpora}, key=str)
     if not roots:
         raise FeedbackError("At least one verified corpus is required")
+    if any(output.resolve() == root or root in output.resolve().parents for root in roots):
+        raise FeedbackError("Merge output must be outside immutable source corpora")
     manifests = [(root, check_corpus(root)) for root in roots]
     ledger = registry([root / "registry.json" for root in roots], None)
     output.parent.mkdir(parents=True, exist_ok=True)
