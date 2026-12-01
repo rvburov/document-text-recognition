@@ -8,6 +8,7 @@ internal sealed record RecognitionDiagnostic(string Stage, int PageNumber, strin
 internal sealed record EngineDiagnostic(string Engine, string RawText, string ParsedText, string? Problem,
     double? MinConfidence = null, double? RequiredConfidence = null);
 
-/// <summary>Подготовленный для OCR фрагмент и независимые ответы обоих движков.</summary>
+/// <summary>Подготовленный для OCR фрагмент и независимые ответы обоих движков.
+/// CropPng пуст, если вызывающий код отключил изображения диагностических фрагментов.</summary>
 internal sealed record FieldDiagnostic(FieldRole Role, NormRect Bounds, byte[] CropPng,
     EngineDiagnostic First, EngineDiagnostic Second);

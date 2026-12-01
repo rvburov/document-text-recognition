@@ -13,7 +13,8 @@ internal static partial class DocumentReader
 
     private static bool TryReadPdfTextFields(PdfDocument pdf, int pageIndex, PageFeatures page,
         PageMatch match, OcrPair ocr, CancellationToken ct, Action<RecognitionDiagnostic>? diagnostic,
-        Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace, out FieldValues? values)
+        Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace, bool includeDiagnosticCrops,
+        out FieldValues? values)
     {
         values = null;
         if (trace is not null) trace.PdfTextAttempts++;
@@ -113,7 +114,7 @@ internal static partial class DocumentReader
             {
                 rasterFields = ParseCombined(peer, readings[0]);
                 diagnostic?.Invoke(new("Подтверждение текста PDF", pageIndex + 1, FieldName(FieldRole.Combined),
-                    new(FieldRole.Combined, combined.Inner, crops[0].ToBytes(".png"),
+                    new(FieldRole.Combined, combined.Inner, DiagnosticCrop(crops[0], includeDiagnosticCrops),
                         new(PdfTextSource, selections[0].Text,
                             $"Обозначение: {pdfFields.Designation.Value}\nНаименование: {pdfFields.Name.Value}\nТип: {pdfFields.Type.Value}", null),
                         DescribeCombined(readings[0], rasterFields, peer))));
@@ -126,7 +127,7 @@ internal static partial class DocumentReader
                 rasterFields = new(peer.Name, Get(FieldRole.Designation), Get(FieldRole.Name), Get(FieldRole.Type));
                 for (var i = 0; i < frames.Length; i++)
                     diagnostic?.Invoke(new("Подтверждение текста PDF", pageIndex + 1, FieldName(frames[i].Role),
-                        new(frames[i].Role, frames[i].Inner, crops[i].ToBytes(".png"),
+                        new(frames[i].Role, frames[i].Inner, DiagnosticCrop(crops[i], includeDiagnosticCrops),
                             new(PdfTextSource, selections[i].Text, pdfParsed[i].Value ?? "", pdfParsed[i].Problem),
                             new(peer.Name, readings[i].Text, parsed[i].Value ?? "", parsed[i].Problem,
                                 readings[i].MinConfidence, OcrPair.MinConfidence(peer)))));
@@ -148,7 +149,7 @@ internal static partial class DocumentReader
                 {
                     otherFields = ParseCombined(other, otherReadings[0]);
                     diagnostic?.Invoke(new("Дополнительная сверка текста PDF", pageIndex + 1, FieldName(FieldRole.Combined),
-                        new(FieldRole.Combined, combined.Inner, crops[0].ToBytes(".png"),
+                        new(FieldRole.Combined, combined.Inner, DiagnosticCrop(crops[0], includeDiagnosticCrops),
                             new(PdfTextSource, selections[0].Text,
                                 $"Обозначение: {pdfFields.Designation.Value}\nНаименование: {pdfFields.Name.Value}\nТип: {pdfFields.Type.Value}", null),
                             DescribeCombined(otherReadings[0], otherFields, other))));
@@ -161,7 +162,7 @@ internal static partial class DocumentReader
                     otherFields = new(other.Name, Get(FieldRole.Designation), Get(FieldRole.Name), Get(FieldRole.Type));
                     for (var i = 0; i < frames.Length; i++)
                         diagnostic?.Invoke(new("Дополнительная сверка текста PDF", pageIndex + 1, FieldName(frames[i].Role),
-                            new(frames[i].Role, frames[i].Inner, crops[i].ToBytes(".png"),
+                            new(frames[i].Role, frames[i].Inner, DiagnosticCrop(crops[i], includeDiagnosticCrops),
                                 new(PdfTextSource, selections[i].Text, pdfParsed[i].Value ?? "", pdfParsed[i].Problem),
                                 new(other.Name, otherReadings[i].Text, parsed[i].Value ?? "", parsed[i].Problem,
                                     otherReadings[i].MinConfidence, OcrPair.MinConfidence(other)))));

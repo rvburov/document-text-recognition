@@ -22,7 +22,7 @@ internal static partial class DocumentReader
     private static (FieldValues? Values, string? Problem) ThirdOpinion(PdfDocument pdf, int pageIndex, PageSize size,
         PageFeatures features, PageMatch match, PairResult accepted, OcrPair ocr, PairResult? standard,
         bool acceptedByGost, CancellationToken ct, Action<RecognitionDiagnostic>? diagnostic,
-        Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace)
+        Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace, bool includeDiagnosticCrops)
     {
         var values = accepted.Values!;
         if (accepted.FromPdfText || acceptedByGost || !ocr.UseThirdOpinion) return (values, null);
@@ -60,7 +60,7 @@ internal static partial class DocumentReader
                 if (!opinion.IsOk || string.IsNullOrEmpty(opinion.Value)) continue;
                 var conflict = DraftingConfusions.Conflict(acceptedValue, opinion.Value);
                 diagnostic?.Invoke(new("Третье мнение", pageIndex + 1, FieldName(field),
-                    new(field, frame.Inner, crop.ToBytes(".png"),
+                    new(field, frame.Inner, DiagnosticCrop(crop, includeDiagnosticCrops),
                         new("Принято парой", acceptedValue, acceptedValue, null),
                         new(third.Name + " (чертежный шрифт)", reading.Text, opinion.Value,
                             conflict is null ? null : "спорная буква", reading.MinConfidence, minimum))));

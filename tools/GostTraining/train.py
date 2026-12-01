@@ -41,6 +41,7 @@ def main():
     parser.add_argument("--target-error-rate", type=float, default=0.01,
                         help="Internal training CER stopping threshold; -1 disables it for a bounded full pass.")
     parser.add_argument("--continue-from", type=Path)
+    parser.add_argument("--continue-from-sha256", help="Pin the exact prior float checkpoint/LSTM; required for feedback continuation.")
     parser.add_argument("--inference-eng", type=Path, default=Path(__file__).resolve().parents[2] / "ocr/tessdata/eng.traineddata")
     args = parser.parse_args()
     prepared = args.prepared.resolve()
@@ -49,6 +50,14 @@ def main():
         raise ValueError("Missing evaluation isolation proof")
     if args.iterations <= 0 or args.learning_rate <= 0 or Path(args.run).name != args.run:
         raise ValueError("Invalid run name or training parameters")
+    source = args.continue_from.resolve() if args.continue_from else prepared / "base/rus.lstm"
+    source_sha256 = sha256(source)
+    preparation_sha256 = sha256(prepared / "preparation.json")
+    if args.continue_from and preparation.get("verified_feedback_corpus") and not args.continue_from_sha256:
+        raise ValueError("Verified feedback continuation requires --continue-from-sha256")
+    if args.continue_from_sha256 and (not re.fullmatch(r"[0-9a-fA-F]{64}", args.continue_from_sha256) or
+                                     source_sha256 != args.continue_from_sha256.lower()):
+        raise ValueError("Pinned prior checkpoint/LSTM SHA-256 mismatch")
     output = prepared / "runs" / args.run
     if output.exists():
         raise ValueError(f"Refusing to overwrite a recorded run: {output}")
@@ -56,7 +65,6 @@ def main():
     shutil.copyfile(args.base_data.resolve() / "LICENSE", output / "LICENSE.tesseract")
     shutil.copyfile(args.base_data.resolve() / "source.json", output / "base-source.json")
     starter = prepared / "base/rus_gost/rus_gost.traineddata"
-    source = args.continue_from.resolve() if args.continue_from else prepared / "base/rus.lstm"
     prefix = output / "rus_gost"
     environment = {**os.environ, "OMP_THREAD_LIMIT": "1", "OPENBLAS_NUM_THREADS": "1"}
     command = ["lstmtraining", "--continue_from", str(source), "--traineddata", str(starter),
@@ -66,6 +74,8 @@ def main():
     if not args.continue_from and preparation.get("charset") == "cyrillic-latin":
         command += ["--old_traineddata", str(args.base_data.resolve() / "rus.traineddata")]
     elapsed = logged(command, output / "training.log", environment)
+    if sha256(source) != source_sha256 or sha256(prepared / "preparation.json") != preparation_sha256:
+        raise ValueError("Training inputs changed during the run; candidate is not validated")
     checkpoint = Path(str(prefix) + "_checkpoint")
     if not checkpoint.exists():
         raise FileNotFoundError(f"Training produced no checkpoint: {checkpoint}")
@@ -82,7 +92,8 @@ def main():
         "--eval_listfile", str(prepared / "development.list")], output / "development.log", environment)
     counters = re.findall(r"At iteration (\d+)/(\d+)/(\d+)", (output / "training.log").read_text())
     report = {"schema_version": 1, "run": args.run, "command": command,
-        "preparation_sha256": sha256(prepared / "preparation.json"), "continue_from_sha256": sha256(source),
+        "preparation_sha256": preparation_sha256, "continue_from_sha256": source_sha256,
+        "expected_continue_from_sha256": args.continue_from_sha256,
         "training_seconds": elapsed, "development_seconds": elapsed_eval,
         "checkpoint_sha256": sha256(checkpoint), "iterations_limit": args.iterations,
         "last_reported_counters": dict(zip(("learning", "training", "sample"), map(int, counters[-1]))) if counters else None,

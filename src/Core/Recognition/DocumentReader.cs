@@ -157,15 +157,21 @@ internal static partial class DocumentReader
     public const int MaxPages = 10;
 
     public static DocumentResult Read(string path, IReadOnlyList<DocTemplate> templates, OcrPair ocr, CancellationToken ct,
-        Action<RecognitionDiagnostic>? diagnostic = null, Action<string, TimeSpan>? timing = null)
+        Action<RecognitionDiagnostic>? diagnostic = null, Action<string, TimeSpan>? timing = null) =>
+        ReadWithDiagnostics(path, templates, ocr, ct, diagnostic, timing);
+
+    internal static DocumentResult ReadWithDiagnostics(string path, IReadOnlyList<DocTemplate> templates, OcrPair ocr,
+        CancellationToken ct, Action<RecognitionDiagnostic>? diagnostic = null, Action<string, TimeSpan>? timing = null,
+        bool includeDiagnosticCrops = true)
     {
         var trace = new RecognitionTraceBuilder();
-        var result = ReadCore(path, templates, ocr, ct, diagnostic, timing, trace);
+        var result = ReadCore(path, templates, ocr, ct, diagnostic, timing, trace, includeDiagnosticCrops);
         return result with { Trace = trace.Snapshot() };
     }
 
     private static DocumentResult ReadCore(string path, IReadOnlyList<DocTemplate> templates, OcrPair ocr, CancellationToken ct,
-        Action<RecognitionDiagnostic>? diagnostic, Action<string, TimeSpan>? timing, RecognitionTraceBuilder trace)
+        Action<RecognitionDiagnostic>? diagnostic, Action<string, TimeSpan>? timing, RecognitionTraceBuilder trace,
+        bool includeDiagnosticCrops)
     {
         var started = timing is null ? 0 : Stopwatch.GetTimestamp();
         PdfDocument pdf;
@@ -222,7 +228,8 @@ internal static partial class DocumentReader
                     var match = outcome.Match;
                     trace.MatchedPages++;
                     diagnostic?.Invoke(new("Совмещение", i + 1, $"Шаблон «{match.Template.Name}»: совпадение формы {match.Score:P0}."));
-                    var (values, problem) = ReadFields(pdf, i, size, features, match, ocr, ct, diagnostic, timing, trace);
+                    var (values, problem) = ReadFields(pdf, i, size, features, match, ocr, ct, diagnostic, timing, trace,
+                        includeDiagnosticCrops);
                     if (values is null)
                         return DocumentResult.Fail($"стр. {i + 1} (шаблон «{match.Template.Name}»): {problem}");
                     confirmed.Add((i, values, match.Template.Name));
@@ -253,7 +260,7 @@ internal static partial class DocumentReader
     public static (FieldValues? Values, string? Problem) ReadFields(PdfDocument pdf, int pageIndex, PageSize size,
         PageFeatures features, PageMatch match, OcrPair ocr, CancellationToken ct,
         Action<RecognitionDiagnostic>? diagnostic = null, Action<string, TimeSpan>? timing = null,
-        RecognitionTraceBuilder? trace = null)
+        RecognitionTraceBuilder? trace = null, bool includeDiagnosticCrops = true)
     {
         ct.ThrowIfCancellationRequested();
         var clipped = ClippedField(pdf, pageIndex, size, features, match);
@@ -270,25 +277,27 @@ internal static partial class DocumentReader
             var gost = ocr.GostPair()!;
             if (trace is not null) trace.GostAttempts++;
             diagnostic?.Invoke(new("Шрифт", pageIndex + 1, "Проверяется модель чертёжного шрифта."));
-            gostResult = ReadFieldsCore(pdf, pageIndex, size, features, match, gost, ct, diagnostic, timing, trace);
+            gostResult = ReadFieldsCore(pdf, pageIndex, size, features, match, gost, ct, diagnostic, timing, trace,
+                includeDiagnosticCrops);
             ct.ThrowIfCancellationRequested();
             if (gostResult.Values is not null)
             {
                 var checkedGost = ThirdOpinion(pdf, pageIndex, size, features, match, gostResult, ocr, standard: null,
-                    acceptedByGost: true, ct, diagnostic, timing, trace);
+                    acceptedByGost: true, ct, diagnostic, timing, trace, includeDiagnosticCrops);
                 if (checkedGost.Values is not null && trace is not null) trace.GostAccepted++;
                 return checkedGost;
             }
             preferredProblem = gostResult.Problem;
         }
 
-        var standard = ReadFieldsCore(pdf, pageIndex, size, features, match, ocr, ct, diagnostic, timing, trace);
+        var standard = ReadFieldsCore(pdf, pageIndex, size, features, match, ocr, ct, diagnostic, timing, trace,
+            includeDiagnosticCrops);
         ct.ThrowIfCancellationRequested();
         if (standard.Values is not null)
         {
             if (preferGost) ocr.PreferGost(match.Template, false);
             return ThirdOpinion(pdf, pageIndex, size, features, match, standard, ocr, standard: null,
-                acceptedByGost: false, ct, diagnostic, timing, trace);
+                acceptedByGost: false, ct, diagnostic, timing, trace, includeDiagnosticCrops);
         }
         if (preferGost)
             return (null, $"обычная модель: {standard.Problem}; чертёжный шрифт: {preferredProblem}");
@@ -299,12 +308,13 @@ internal static partial class DocumentReader
         if (trace is not null) trace.GostAttempts++;
         diagnostic?.Invoke(new("Шрифт", pageIndex + 1,
             "Обычные модели не подтвердили поля; проверяется модель чертёжного шрифта."));
-        var alternative = ReadFieldsCore(pdf, pageIndex, size, features, match, fallback, ct, diagnostic, timing, trace);
+        var alternative = ReadFieldsCore(pdf, pageIndex, size, features, match, fallback, ct, diagnostic, timing, trace,
+            includeDiagnosticCrops);
         ct.ThrowIfCancellationRequested();
         if (alternative.Values is not null)
         {
             var checkedAlternative = ThirdOpinion(pdf, pageIndex, size, features, match, alternative, ocr, standard,
-                acceptedByGost: true, ct, diagnostic, timing, trace);
+                acceptedByGost: true, ct, diagnostic, timing, trace, includeDiagnosticCrops);
             if (checkedAlternative.Values is null) return checkedAlternative;
             if (trace is not null) trace.GostAccepted++;
             ocr.PreferGost(match.Template, true);
@@ -338,12 +348,12 @@ internal static partial class DocumentReader
     private static PairResult ReadFieldsCore(PdfDocument pdf, int pageIndex, PageSize size,
         PageFeatures features, PageMatch match, OcrPair ocr, CancellationToken ct,
         Action<RecognitionDiagnostic>? diagnostic, Action<string, TimeSpan>? timing,
-        RecognitionTraceBuilder? trace)
+        RecognitionTraceBuilder? trace, bool includeDiagnosticCrops)
     {
         ct.ThrowIfCancellationRequested();
         var started = timing is null ? 0 : Stopwatch.GetTimestamp();
         if (ocr.UsePdfText && TryReadPdfTextFields(pdf, pageIndex, features, match, ocr, ct,
-                diagnostic, timing, trace, out var pdfValues))
+                diagnostic, timing, trace, includeDiagnosticCrops, out var pdfValues))
             return new(pdfValues, null, FromPdfText: true);
         var frames = match.Template.Frames;
         var combined = frames.FirstOrDefault(f => f.Role == FieldRole.Combined);
@@ -364,12 +374,13 @@ internal static partial class DocumentReader
             second = ParseCombined(ocr.Second, b);
             if (diagnostic is not null)
                 diagnostic(new("Распознавание", pageIndex + 1, "Все поля вместе", new FieldDiagnostic(
-                    combined.Role, combined.Inner, crop.ToBytes(".png"),
+                    combined.Role, combined.Inner, DiagnosticCrop(crop, includeDiagnosticCrops),
                     DescribeCombined(a, first, ocr.First), DescribeCombined(b, second, ocr.Second))));
         }
         else if (ocr.BatchFields && (ocr.First is PaddleEngine || ocr.Second is PaddleEngine))
         {
-            (first, second) = ReadSeparateBatch(pdf, pageIndex, size, features, match, ocr, ct, diagnostic, timing, trace);
+            (first, second) = ReadSeparateBatch(pdf, pageIndex, size, features, match, ocr, ct, diagnostic, timing, trace,
+                includeDiagnosticCrops);
         }
         else
         {
@@ -420,7 +431,7 @@ internal static partial class DocumentReader
             var parsedB = parse(b, OcrPair.MinConfidence(ocr.Second));
             if (diagnostic is not null)
                 diagnostic(new("Распознавание", pageIndex + 1, FieldName(role), new FieldDiagnostic(
-                    role, frame.Inner, crop.ToBytes(".png"),
+                    role, frame.Inner, DiagnosticCrop(crop, includeDiagnosticCrops),
                     new EngineDiagnostic(a.Engine, a.Text, parsedA.Value ?? "", parsedA.Problem,
                         a.MinConfidence, OcrPair.MinConfidence(ocr.First)),
                     new EngineDiagnostic(b.Engine, b.Text, parsedB.Value ?? "", parsedB.Problem,
@@ -431,7 +442,8 @@ internal static partial class DocumentReader
 
     private static (EngineFields First, EngineFields Second) ReadSeparateBatch(PdfDocument pdf, int pageIndex,
         PageSize size, PageFeatures features, PageMatch match, OcrPair ocr, CancellationToken ct,
-        Action<RecognitionDiagnostic>? diagnostic, Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace)
+        Action<RecognitionDiagnostic>? diagnostic, Action<string, TimeSpan>? timing, RecognitionTraceBuilder? trace,
+        bool includeDiagnosticCrops)
     {
         var roles = match.Template.TypeAbsent
             ? new[] { FieldRole.Designation, FieldRole.Name }
@@ -456,7 +468,7 @@ internal static partial class DocumentReader
                 parsedB[i] = Parse(roles[i], b[i], OcrPair.MinConfidence(ocr.Second));
                 if (diagnostic is not null)
                     diagnostic(new("Распознавание", pageIndex + 1, FieldName(roles[i]), new FieldDiagnostic(
-                        roles[i], frames[i].Inner, crops[i].ToBytes(".png"),
+                        roles[i], frames[i].Inner, DiagnosticCrop(crops[i], includeDiagnosticCrops),
                         new EngineDiagnostic(a[i].Engine, a[i].Text, parsedA[i].Value ?? "", parsedA[i].Problem,
                             a[i].MinConfidence, OcrPair.MinConfidence(ocr.First)),
                         new EngineDiagnostic(b[i].Engine, b[i].Text, parsedB[i].Value ?? "", parsedB[i].Problem,
@@ -583,6 +595,9 @@ internal static partial class DocumentReader
         else if (engine is PaddleEngine) trace.PaddleReads += count;
         else if (engine.Name == "EasyOCR") trace.EasyReads += count;
     }
+
+    private static byte[] DiagnosticCrop(Mat crop, bool includeDiagnosticCrops) =>
+        includeDiagnosticCrops ? crop.ToBytes(".png") : [];
 
     private static void Measure(string phase, ref long started, Action<string, TimeSpan>? timing)
     {

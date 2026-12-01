@@ -55,6 +55,13 @@ jobs:
           DTR_EDITOR_TEST_OUTPUT: ${{ runner.temp }}/dtr-test-samples/editor
           DTR_UI_PERFORMANCE_OUTPUT: ${{ runner.temp }}/dtr-performance/ui
         run: dotnet test tests/App.Tests -c Release --logger trx --results-directory artifacts/test-results/app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Проверка импорта подтверждённых примеров
+        run: |
+          python -m pip install Pillow==13.0.0
+          python -m unittest discover -s tools/QualityFeedback -p 'test_*.py'
       - name: Замер полного OCR на PDF-образцах
         run: dotnet run --project tools/Performance -c Release -- --count 32 --workers 0 --profile-passes 0 --label ci-defaults --output "${{ runner.temp }}/dtr-performance/ocr.json"
       - name: Отчет тестов и проверенные PDF
@@ -119,6 +126,17 @@ jobs:
       - name: Проверка опубликованной поставки в папке с кириллицей
         shell: pwsh
         run: ./scripts/check-published-ocr.ps1 -PublishedDirectory ./artifacts/setup/app -ReportsDirectory "${{ runner.temp }}/published-ocr-smoke"
+      - name: Проверка CLI аудита и сверки качества опубликованной поставки
+        timeout-minutes: 5
+        shell: pwsh
+        run: ./scripts/check-quality-audit.ps1 -PublishedDirectory ./artifacts/setup/app -ReportsDirectory "${{ runner.temp }}/quality-audit-smoke"
+      - name: Отчет CLI проверки качества
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-audit-windows
+          path: ${{ runner.temp }}/quality-audit-smoke
+          retention-days: 14
       - name: Отчет OCR на Windows
         if: always()
         uses: actions/upload-artifact@v4

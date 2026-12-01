@@ -41,6 +41,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--evaluation-isolated", action="store_true", help="Do not read held-out files or truths; they remain in separate custody.")
+    parser.add_argument("--verified-feedback-corpus", action="store_true",
+                        help="Allow repeated words across document-disjoint, hash-verified human feedback splits only.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--base-data", type=Path, required=True)
     parser.add_argument("--langdata", type=Path, required=True)
@@ -53,11 +55,22 @@ def main():
     parser.add_argument("--box-padding", type=int, default=2)
     parser.add_argument("--charset", choices=("russian", "cyrillic-latin"), default="russian")
     args = parser.parse_args()
+    if args.verified_feedback_corpus and args.supplement_train:
+        parser.error("verified feedback forbids unregistered supplements; merge validated feedback corpora first")
     if args.box_geometry == "full" and not args.allow_full_frame_ablation:
         parser.error("full-frame boxes caused the V4 regression; use ink+2 or explicitly --allow-full-frame-ablation")
     if args.box_padding < 0 or args.box_padding > 32 or args.jobs < 1 or args.jobs > 8:
         parser.error("require 0..32 box padding and 1..8 jobs")
     corpus, output = args.corpus.resolve(), args.output.resolve()
+    if args.verified_feedback_corpus and (output == corpus or corpus in output.parents):
+        parser.error("verified feedback corpus is immutable; preparation output must be outside it")
+    verified_feedback = None
+    if args.verified_feedback_corpus:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "QualityFeedback"))
+        from import_feedback import check_corpus
+        verified_feedback = check_corpus(corpus, require_ready=True,
+            verify_splits=("train", "development") if args.evaluation_isolated else ("train", "development", "evaluation"))
     output.mkdir(parents=True, exist_ok=True)
     base = output / "base"
     base.mkdir(exist_ok=True)
@@ -118,7 +131,7 @@ def main():
     for left, right in (("train", "development"), ("train", "evaluation"), ("development", "evaluation")):
         if left not in truths_by_split or right not in truths_by_split: continue
         common = truths_by_split[left] & truths_by_split[right]
-        if common:
+        if common and verified_feedback is None:
             raise ValueError(f"Ground-truth leakage between {left}/{right}: {sorted(common)}")
     training = [entry for entry in entries if entry["split"] != "evaluation" and not entry["unsupported_characters"]]
     def prepare(entry):
@@ -155,6 +168,8 @@ def main():
               "excluded_from_lstmf": [e for e in entries if e["split"] != "evaluation" and e["unsupported_characters"]],
               "seed": 20261118, "evaluation_prepared_for_training": False,
               "evaluation_isolated_not_read": args.evaluation_isolated,
+              "verified_feedback_corpus": verified_feedback is not None,
+              "holdout_policy": "document and original/normalized image disjoint; repeated truths allowed" if verified_feedback else "disjoint full line truths",
               "counts": {s: {"images": sum(e["split"] == s for e in entries), "unique_truths": len(t)}
                          for s, t in truths_by_split.items()}, "prepared": prepared,
               "evaluation": [e for e in entries if e["split"] == "evaluation"]}

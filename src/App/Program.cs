@@ -2,6 +2,7 @@ using Avalonia;
 using DocumentTextRecognition.Common;
 using DocumentTextRecognition.Core.Ocr;
 using DocumentTextRecognition.Core.Rename;
+using DocumentTextRecognition.Quality;
 
 namespace DocumentTextRecognition;
 
@@ -10,6 +11,8 @@ namespace DocumentTextRecognition;
 ///   без ключей      окно программы;
 ///   --uninstall     удаление (запускается из «Установленных приложений»);
 ///   --check         проверка компонентов распознавания без окна (код выхода 0, если все готово).
+///   --quality-audit чтение PDF для сверки результатов;
+///   --quality-score расчёт точности по заполненной таблице.
 /// </summary>
 public static class Program
 {
@@ -20,6 +23,11 @@ public static class Program
     {
         if (OcrWorkerHost.TryRunWorker(args, out var workerExitCode)) return workerExitCode;
         Args = args;
+        if (QualityAuditCommand.Handles(args))
+        {
+            if (OperatingSystem.IsWindows()) AttachConsole(-1);
+            return QualityAuditCommand.Execute(args);
+        }
         if (args.Contains("--check")) return Check();
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>

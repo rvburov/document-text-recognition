@@ -49,6 +49,7 @@
 | Что | Где |
 |---|---|
 | Сборка на ПК, установка, обновление | [docs/pc.md](docs/pc.md) |
+| Проверка своей пачки PDF, журнал и разметка для обучения | [docs/quality-audit.md](docs/quality-audit.md) |
 | Редактор шаблонов, правила распознавания, типы, статусы | [docs/recognition.md](docs/recognition.md) |
 | Изменения и ограничения версии 1.4.0 | [docs/releases/1.4.0.md](docs/releases/1.4.0.md) |
 | Созданные PDF и результаты настоящего OCR-теста | [docs/test-samples/README.md](docs/test-samples/README.md) |
