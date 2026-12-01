@@ -1,0 +1,25 @@
+["lstmtraining", "--continue_from", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus.lstm", "--traineddata", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata", "--model_output", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost", "--train_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/train.list", "--eval_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list", "--max_iterations", "1000", "--learning_rate", "0.0001", "--max_image_MB", "512", "--target_error_rate", "-1.0"]
+Loaded file /workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus.lstm, unpacking...
+Warning: LSTMTrainer deserialized an LSTMRecognizer!
+Continuing from /workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus.lstm
+2 Percent improvement time=45, best error was 100 @ 0
+At iteration 45/100/100, mean rms=0.828%, delta=1.900%, BCER train=6.678%, BWER train=30.000%, skip ratio=0.000%, New best BCER = 6.678 Transitioned to stage 1 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_6.678_45_100.checkpoint wrote checkpoint.
+2 Percent improvement time=19, best error was 6.678 @ 45
+At iteration 64/200/200, mean rms=0.643%, delta=1.335%, BCER train=4.667%, BWER train=21.000%, skip ratio=0.000%, New best BCER = 4.667 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_4.667_64_200.checkpoint wrote checkpoint.
+2 Percent improvement time=37, best error was 6.678 @ 45
+At iteration 82/300/300, mean rms=0.577%, delta=1.155%, BCER train=4.003%, BWER train=18.333%, skip ratio=0.000%, New best BCER = 4.003 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_4.003_82_300.checkpoint wrote checkpoint.
+2 Percent improvement time=49, best error was 6.678 @ 45
+At iteration 94/400/400, mean rms=0.516%, delta=0.953%, BCER train=3.345%, BWER train=15.875%, skip ratio=0.000%, New best BCER = 3.345 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_3.345_94_400.checkpoint wrote checkpoint.
+2 Percent improvement time=55, best error was 6.678 @ 45
+At iteration 100/500/500, mean rms=0.463%, delta=0.812%, BCER train=2.801%, BWER train=13.400%, skip ratio=0.000%, New best BCER = 2.801 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_2.801_100_500.checkpoint wrote checkpoint.
+2 Percent improvement time=49, best error was 4.667 @ 64
+At iteration 113/600/600, mean rms=0.436%, delta=0.737%, BCER train=2.547%, BWER train=12.667%, skip ratio=0.000%, New best BCER = 2.547 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_2.547_113_600.checkpoint wrote checkpoint.
+2 Percent improvement time=59, best error was 4.667 @ 64
+At iteration 123/700/700, mean rms=0.411%, delta=0.676%, BCER train=2.301%, BWER train=11.643%, skip ratio=0.000%, New best BCER = 2.301 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_2.301_123_700.checkpoint wrote checkpoint.
+2 Percent improvement time=69, best error was 4.667 @ 64
+At iteration 133/800/800, mean rms=0.394%, delta=0.634%, BCER train=2.127%, BWER train=11.125%, skip ratio=0.000%, New best BCER = 2.127 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_2.127_133_800.checkpoint wrote checkpoint.
+2 Percent improvement time=55, best error was 4.003 @ 82
+At iteration 137/900/900, mean rms=0.372%, delta=0.573%, BCER train=1.936%, BWER train=10.222%, skip ratio=0.000%, New best BCER = 1.936 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_1.936_137_900.checkpoint wrote checkpoint.
+2 Percent improvement time=62, best error was 4.003 @ 82
+At iteration 144/1000/1000, mean rms=0.358%, delta=0.545%, BCER train=1.812%, BWER train=9.600%, skip ratio=0.000%, New best BCER = 1.812 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_1.812_144_1000.checkpoint wrote checkpoint.
+Finished! Selected model with minimal training error rate (BCER) = 1.812

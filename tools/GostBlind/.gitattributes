@@ -1,0 +1,4 @@
+# The evaluation seal hashes the raw bytes of these inputs.
+truths.json -text
+seal.json -text
+render.py -text

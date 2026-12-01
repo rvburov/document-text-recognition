@@ -1,0 +1,30 @@
+["lstmtraining", "--continue_from", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint", "--traineddata", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata", "--model_output", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/rus_gost", "--train_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/train.list", "--eval_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list", "--max_iterations", "2500", "--learning_rate", "0.0001", "--max_image_MB", "512", "--target_error_rate", "-1.0"]
+Loaded file /workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint, unpacking...
+Continuing from /workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint
+2 Percent improvement time=2, best error was 100 @ 0
+At iteration 2/100/100, mean rms=0.152%, delta=0.028%, BCER train=0.111%, BWER train=1.000%, skip ratio=0.000%, New best BCER = 0.111 wrote best model:/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/rus_gost_0.111_2_100.checkpoint wrote checkpoint.
+At iteration 3/200/200, mean rms=0.146%, delta=0.024%, BCER train=0.139%, BWER train=1.000%, skip ratio=0.000%, New worst BCER = 0.139 wrote checkpoint.
+At iteration 7/300/300, mean rms=0.153%, delta=0.044%, BCER train=0.184%, BWER train=1.667%, skip ratio=0.000%, New worst BCER = 0.184 wrote checkpoint.
+At iteration 7/400/400, mean rms=0.150%, delta=0.033%, BCER train=0.138%, BWER train=1.250%, skip ratio=0.000%, New worst BCER = 0.138 wrote checkpoint.
+At iteration 7/500/500, mean rms=0.145%, delta=0.027%, BCER train=0.122%, BWER train=1.100%, skip ratio=0.000%, New worst BCER = 0.122 wrote checkpoint.
+At iteration 10/600/600, mean rms=0.148%, delta=0.047%, BCER train=0.165%, BWER train=1.417%, skip ratio=0.000%, New worst BCER = 0.165 wrote checkpoint.
+At iteration 16/700/700, mean rms=0.151%, delta=0.065%, BCER train=0.210%, BWER train=1.643%, skip ratio=0.000%, New worst BCER = 0.210 wrote checkpoint.
+At iteration 18/800/800, mean rms=0.150%, delta=0.061%, BCER train=0.193%, BWER train=1.500%, skip ratio=0.000%, New worst BCER = 0.193 wrote checkpoint.
+At iteration 20/900/900, mean rms=0.147%, delta=0.059%, BCER train=0.196%, BWER train=1.444%, skip ratio=0.000%, New worst BCER = 0.196 wrote checkpoint.
+At iteration 23/1000/1000, mean rms=0.147%, delta=0.060%, BCER train=0.192%, BWER train=1.400%, skip ratio=0.000%, New worst BCER = 0.192 wrote checkpoint.
+At iteration 30/1100/1100, mean rms=0.152%, delta=0.078%, BCER train=0.255%, BWER train=1.850%, skip ratio=0.000%, New worst BCER = 0.255 wrote checkpoint.
+At iteration 38/1200/1200, mean rms=0.162%, delta=0.103%, BCER train=0.317%, BWER train=2.350%, skip ratio=0.000%, New worst BCER = 0.317 wrote checkpoint.
+At iteration 43/1300/1300, mean rms=0.163%, delta=0.108%, BCER train=0.336%, BWER train=2.250%, skip ratio=0.000%, New worst BCER = 0.336 wrote checkpoint.
+At iteration 46/1400/1400, mean rms=0.164%, delta=0.115%, BCER train=0.364%, BWER train=2.500%, skip ratio=0.000%, New worst BCER = 0.364 wrote checkpoint.
+At iteration 47/1500/1500, mean rms=0.166%, delta=0.117%, BCER train=0.364%, BWER train=2.500%, skip ratio=0.000%, New worst BCER = 0.364 wrote checkpoint.
+At iteration 47/1600/1600, mean rms=0.161%, delta=0.102%, BCER train=0.336%, BWER train=2.250%, skip ratio=0.000%, New worst BCER = 0.336 wrote checkpoint.
+At iteration 52/1700/1700, mean rms=0.161%, delta=0.098%, BCER train=0.354%, BWER train=2.300%, skip ratio=0.000%, New worst BCER = 0.354 wrote checkpoint.
+At iteration 56/1800/1800, mean rms=0.162%, delta=0.106%, BCER train=0.385%, BWER train=2.600%, skip ratio=0.000%, New worst BCER = 0.385 wrote checkpoint.
+At iteration 58/1900/1900, mean rms=0.162%, delta=0.106%, BCER train=0.386%, BWER train=2.650%, skip ratio=0.000%, New worst BCER = 0.386 wrote checkpoint.
+At iteration 61/2000/2000, mean rms=0.161%, delta=0.107%, BCER train=0.393%, BWER train=2.700%, skip ratio=0.000%, New worst BCER = 0.393 wrote checkpoint.
+At iteration 61/2100/2100, mean rms=0.151%, delta=0.087%, BCER train=0.319%, BWER train=2.150%, skip ratio=0.000%, New worst BCER = 0.319 wrote checkpoint.
+At iteration 61/2200/2200, mean rms=0.139%, delta=0.060%, BCER train=0.247%, BWER train=1.650%, skip ratio=0.000%, New worst BCER = 0.247 wrote checkpoint.
+At iteration 66/2300/2300, mean rms=0.140%, delta=0.063%, BCER train=0.249%, BWER train=1.750%, skip ratio=0.000%, New worst BCER = 0.249 wrote checkpoint.
+At iteration 67/2400/2400, mean rms=0.137%, delta=0.059%, BCER train=0.232%, BWER train=1.550%, skip ratio=0.000%, New worst BCER = 0.232 wrote checkpoint.
+At iteration 68/2500/2500, mean rms=0.134%, delta=0.060%, BCER train=0.237%, BWER train=1.550%, skip ratio=0.000%, New worst BCER = 0.237 wrote checkpoint.
+Finished! Selected model with minimal training error rate (BCER) = 0.111

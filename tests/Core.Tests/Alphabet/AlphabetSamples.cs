@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text.Json;
 using DocumentTextRecognition.Tests.Samples;
 using OpenCvSharp;
 using SkiaSharp;
@@ -14,7 +15,8 @@ internal sealed record AlphabetLine(AlphabetRole Role, string Text, double CapHe
 /// Шрифт прогона. Чертежные шрифты лежат в tests/Core.Tests/Fonts с проверкой SHA-256;
 /// <paramref name="SkewX"/> наклоняет прямой шрифт на 15 градусов, как курсив ГОСТ в САПР.
 /// </summary>
-internal sealed record AlphabetFont(string Key, string File, string? Sha256, float SkewX, bool System = false)
+internal sealed record AlphabetFont(string Key, string File, string? Sha256, float SkewX, bool System = false,
+    bool Extended = false)
 {
     public static readonly IReadOnlyList<AlphabetFont> All =
     [
@@ -22,6 +24,7 @@ internal sealed record AlphabetFont(string Key, string File, string? Sha256, flo
         new("opengost-a-italic", "OpenGOSTtypeA-Regular.ttf", "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e", -0.268f),
         new("opengost-b-italic", "OpenGOSTtypeB-Regular.ttf", "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9", -0.268f),
         new("opengost-a-upright", "OpenGOSTtypeA-Regular.ttf", "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e", 0f),
+        new("opengost-b-upright", "OpenGOSTtypeB-Regular.ttf", "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9", 0f, Extended: true),
         new("dejavu-sans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", null, 0f, System: true),
         // Метрические аналоги Times New Roman и Arial: так набраны документы из Word и Excel.
         new("liberation-serif", "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf", null, 0f, System: true),
@@ -72,8 +75,8 @@ internal sealed record AlphabetCondition(string Key, double Blur, double Noise, 
 /// </summary>
 internal static class AlphabetSamples
 {
-    public const string RussianLower = "абвгдежзийклмнопрстуфхцчшщъыьэюя";
-    public const string RussianUpper = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    public const string RussianLower = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+    public const string RussianUpper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
     public const string Digits = "0123456789";
 
     public static readonly IReadOnlyList<string> Names =
@@ -110,7 +113,7 @@ internal static class AlphabetSamples
         "ЮЯАД.654321.987",
     ];
 
-    public static IReadOnlyList<AlphabetLine> Lines()
+    public static IReadOnlyList<AlphabetLine> Lines(bool extended = false)
     {
         var lines = new List<AlphabetLine>();
         lines.AddRange(Names.Select(n => new AlphabetLine(AlphabetRole.Name, n, 3.5)));
@@ -118,13 +121,26 @@ internal static class AlphabetSamples
         lines.AddRange(Designations.Select(d => new AlphabetLine(AlphabetRole.Designation, d, 5)));
         // Крупный шрифт обозначения: штрихи длиннее 7 мм не должны пропадать при удалении линий граф.
         lines.AddRange(Designations.Take(5).Select(d => new AlphabetLine(AlphabetRole.Designation, d, 7)));
+        if (extended)
+            lines.AddRange(ExtendedNames().Select(n => new AlphabetLine(AlphabetRole.Name, n, 3.5)));
         return lines;
     }
 
-    /// <summary>Сколько раз каждая буква и цифра встречается в строках прогона.</summary>
+    private static string[] ExtendedNames()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        {
+            var path = Path.Combine(dir.FullName, "tests", "Core.Tests", "Alphabet", "extended-names.json");
+            if (File.Exists(path))
+                return JsonSerializer.Deserialize<string[]>(File.ReadAllText(path)) ?? throw new InvalidDataException(path);
+        }
+        throw new FileNotFoundException("Имена расширенного прогона не найдены.", "extended-names.json");
+    }
+
+    /// <summary>Покрытие исходного текста расширенного прогона до нормализации Е и Ё.</summary>
     public static Dictionary<char, int> Coverage()
     {
-        var text = string.Concat(Lines().Select(l => l.Text));
+        var text = string.Concat(Lines(extended: true).Select(l => l.Text));
         return (RussianLower + RussianUpper + Digits).ToDictionary(c => c, c => text.Count(x => x == c));
     }
 
@@ -134,17 +150,29 @@ internal static class AlphabetSamples
     {
         using var typeface = font.Open();
         using var paint = new SKPaint { Typeface = typeface, TextSize = 100, IsAntialias = true, Color = SKColors.Black, TextSkewX = font.SkewX };
-        var bounds = new SKRect();
-        paint.MeasureText("Н", ref bounds);
-        paint.TextSize = (float)(100 * capHeightMm * dpi / 25.4 / bounds.Height);
-        var r = new SKRect();
-        paint.MeasureText(text, ref r);
+        var capBounds = new SKRect();
+        paint.MeasureText("Н", ref capBounds);
+        paint.TextSize = (float)(100 * capHeightMm * dpi / 25.4 / capBounds.Height);
+        var rows = text.Split('\n');
+        var rowBounds = rows.Select(row =>
+        {
+            var bounds = new SKRect();
+            paint.MeasureText(row, ref bounds);
+            return bounds;
+        }).ToArray();
         var pad = (float)(2.5 * dpi / 25.4);
-        var width = (int)Math.Ceiling(r.Width + 2 * pad);
-        var height = (int)Math.Ceiling(r.Height + 2 * pad);
+        var rowGap = (float)(1.2 * dpi / 25.4);
+        var width = (int)Math.Ceiling(rowBounds.Max(r => r.Width) + 2 * pad);
+        var height = (int)Math.Ceiling(rowBounds.Sum(r => r.Height) + 2 * pad + (rows.Length - 1) * rowGap);
         using var surface = SKSurface.Create(new SKImageInfo(width, height));
         surface.Canvas.Clear(SKColors.White);
-        surface.Canvas.DrawText(text, pad - r.Left, pad - r.Top, paint);
+        var top = pad;
+        for (var i = 0; i < rows.Length; i++)
+        {
+            var bounds = rowBounds[i];
+            surface.Canvas.DrawText(rows[i], pad - bounds.Left, top - bounds.Top, paint);
+            top += bounds.Height + rowGap;
+        }
         using var image = surface.Snapshot();
         using var png = image.Encode(SKEncodedImageFormat.Png, 100);
         var bgr = Cv2.ImDecode(png.ToArray(), ImreadModes.Color);

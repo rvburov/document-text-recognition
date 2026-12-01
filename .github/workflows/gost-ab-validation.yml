@@ -1,0 +1,106 @@
+name: gost-ab-validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'tools/GostTraining/results/v5/candidate/rus_gost.traineddata'
+      - '.github/workflows/gost-ab-validation.yml'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+jobs:
+  compare:
+    name: 'ГОСТ A/B (${{ matrix.os }})'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tesseract и системные шрифты
+        if: runner.os == 'Linux'
+        run: scripts/ci-ocr-deps.sh
+      - name: Кэш PDF для испытания
+        uses: actions/cache@v4
+        with:
+          path: tests/real-documents/external
+          key: real-documents-${{ hashFiles('tests/real-documents/manifest.json') }}
+      - name: Сборка тестов
+        run: dotnet build tests/Core.Tests -c Release
+      - name: Зависимости генератора контрольных PDF
+        run: python -m pip install -r tools/GostBlind/requirements.txt pypdf==6.21.4
+      - name: Проверка кандидата по контрольной сумме и 49 PDF по исходным хешам
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'gost-ab'
+          $tessdata = Join-Path $root 'candidate-tessdata'
+          $candidate = 'tools/GostTraining/results/v5/candidate'
+          $sha = (Get-Content (Join-Path $candidate 'sha256.txt') -Raw).Trim()
+          $asset = Join-Path $candidate 'rus_gost.traineddata'
+          if ((Get-FileHash $asset -Algorithm SHA256).Hash -ne $sha) { throw 'Candidate hash mismatch' }
+          New-Item -ItemType Directory -Path $tessdata -Force | Out-Null
+          Copy-Item $asset $tessdata
+          Copy-Item ocr/tessdata/eng.traineddata $tessdata
+          "DTR_GOST_CANDIDATE_TESSDATA_DIR=$tessdata" >> $env:GITHUB_ENV
+          "DTR_GOST_CANDIDATE_SHA256=$sha" >> $env:GITHUB_ENV
+          "DTR_GOST_RESULTS=$root" >> $env:GITHUB_ENV
+          python tests/Core.Tests/RealDocuments/prepare_pipeline_corpus.py --output (Join-Path $root 'corpus-preparation.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/GostBlind/documents.py --output (Join-Path $root 'synthetic')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Извлечение бумажных листов из проверенного архива
+        continue-on-error: true
+        shell: pwsh
+        run: python tools/GostPaperScans/prepare_paper_corpus.py (Join-Path $env:DTR_GOST_RESULTS 'paper')
+      - name: Точные символы и совпадающие ошибки двух OCR
+        shell: pwsh
+        env:
+          DTR_GOST_EXTENDED_ALPHABET: '1'
+        run: |
+          $env:DTR_GOST_ALPHABET_OUTPUT = Join-Path $env:DTR_GOST_RESULTS 'alphabet'
+          dotnet test tests/Core.Tests -c Release --no-build --filter 'FullyQualifiedName~Gost_a_and_b_extended_alphabet_compares_the_frozen_models' --logger trx --results-directory (Join-Path $env:DTR_GOST_RESULTS 'test-results')
+      - name: Сравнение двух моделей на полном конвейере
+        if: always() && env.DTR_GOST_RESULTS != ''
+        shell: pwsh
+        run: |
+          $paper = Join-Path $env:DTR_GOST_RESULTS 'paper'
+          $extra = @()
+          if (Test-Path (Join-Path $paper 'manifest.json')) {
+            $extra = @('--extra-corpus', $paper, '--require-partition', 'actual-paper')
+          }
+          python tests/Core.Tests/RealDocuments/compare_pipelines.py `
+            --candidate-tessdata $env:DTR_GOST_CANDIDATE_TESSDATA_DIR `
+            --candidate-sha256 $env:DTR_GOST_CANDIDATE_SHA256 `
+            --preparation-report tests/Core.Tests/RealDocuments/frozen-page-fonts.json `
+            --extra-corpus (Join-Path $env:DTR_GOST_RESULTS 'synthetic') `
+            --output (Join-Path $env:DTR_GOST_RESULTS 'pipeline') --no-build --include-third-opinion @extra
+      - name: Отчёты обеих моделей
+        if: always() && env.DTR_GOST_RESULTS != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: gost-ab-${{ matrix.os }}
+          path: |
+            ${{ env.DTR_GOST_RESULTS }}/corpus-preparation.json
+            ${{ env.DTR_GOST_RESULTS }}/alphabet
+            ${{ env.DTR_GOST_RESULTS }}/pipeline/comparison.json
+            ${{ env.DTR_GOST_RESULTS }}/pipeline/frozen-run-plan.json
+            ${{ env.DTR_GOST_RESULTS }}/pipeline/*/pipeline-report.json
+            ${{ env.DTR_GOST_RESULTS }}/pipeline/*/test.log
+            ${{ env.DTR_GOST_RESULTS }}/pipeline/*/trx/*.trx
+            ${{ env.DTR_GOST_RESULTS }}/test-results
+          retention-days: 14

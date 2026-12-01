@@ -1,0 +1,47 @@
+[
+  {
+    "OriginalPath": "tests/Core.Tests/Alphabet/AlphabetSamples.cs",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/3441f4a23fb2b0da8f4f1dec22a7ffa3648b395dc982d8e47b097b3806da8b8b.txt",
+    "Sha256": "3441f4a23fb2b0da8f4f1dec22a7ffa3648b395dc982d8e47b097b3806da8b8b"
+  },
+  {
+    "OriginalPath": "tests/Core.Tests/Alphabet/extended-names.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/5929aded55f3c8abd3db4e75856c92e375b8fede8859077061613f4528e935c2.txt",
+    "Sha256": "5929aded55f3c8abd3db4e75856c92e375b8fede8859077061613f4528e935c2"
+  },
+  {
+    "OriginalPath": "tests/real-documents/manifest.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/3094fb77b835c51cfded28913bd95ad08a95b168c5c3e6b43e4891359a6d3383.txt",
+    "Sha256": "3094fb77b835c51cfded28913bd95ad08a95b168c5c3e6b43e4891359a6d3383"
+  },
+  {
+    "OriginalPath": "tools/GostGlyphAudit/specimens.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/8822a6f73fd9a62686158f72f351b04cb0d5a93dc1a365738ea4ca97c4a87e3e.txt",
+    "Sha256": "8822a6f73fd9a62686158f72f351b04cb0d5a93dc1a365738ea4ca97c4a87e3e"
+  },
+  {
+    "OriginalPath": "docs/test-samples/gost-type-a/corpus-v3/development.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/fabfe5f742c03dcf74327ba095db2dd0e3d48c359fb280f7313828f39d3e02a5.txt",
+    "Sha256": "fabfe5f742c03dcf74327ba095db2dd0e3d48c359fb280f7313828f39d3e02a5"
+  },
+  {
+    "OriginalPath": "docs/test-samples/gost-type-a/corpus-v3/evaluation.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/7c2998aa7012cbc235d16e2e45faacea032bb2370af50045c54f3069b4f8982c.txt",
+    "Sha256": "7c2998aa7012cbc235d16e2e45faacea032bb2370af50045c54f3069b4f8982c"
+  },
+  {
+    "OriginalPath": "docs/test-samples/gost-type-a/corpus-plan/manifest.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/74470e3b885cfd5380eb3454168ff82cdf1bf749ce176df4d779c73339f463b4.txt",
+    "Sha256": "74470e3b885cfd5380eb3454168ff82cdf1bf749ce176df4d779c73339f463b4"
+  },
+  {
+    "OriginalPath": "artifacts/blind-lines/word-hashes.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/2a6c6e568ec7366dc459d4d0d3355161f6d1b17ff43faa60c89fed4dd6055aa3.txt",
+    "Sha256": "2a6c6e568ec7366dc459d4d0d3355161f6d1b17ff43faa60c89fed4dd6055aa3"
+  },
+  {
+    "OriginalPath": "artifacts/blind-lines/text-hashes.json",
+    "Archive": "tools/GostTraining/results/v5/reproduction-inputs/39e1246c04360461083a8f8d0d53a034f9f4867d0c4ca06a99f4e4d7e457a0a8.txt",
+    "Sha256": "39e1246c04360461083a8f8d0d53a034f9f4867d0c4ca06a99f4e4d7e457a0a8"
+  }
+]

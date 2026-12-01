@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-01T19:16:55.922016+00:00",
+  "purpose": "Corrected ink+2 multi-font research candidate, not production replacement",
+  "blind_truths_read": false,
+  "blind_scores_used_for_selection": false,
+  "training_base": "tessdata_best/rus e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+  "training_geometry": {
+    "kind": "ink",
+    "threshold": 200,
+    "padding_pixels": 2
+  },
+  "source_truths_sha256": "dc970a5f14d035a3d241fbc443761f2842683b2ae5415f15e8a96aaf65696634",
+  "corpus_manifest_sha256": "2628a3b515d83a1c784fea88e2b8e3b2027e5311240cfdbd82c8e9aec2f3cd4a",
+  "renderer": "Application Skia + FieldCrop.Prepare, five pinned A/B upright/slanted styles, synthetic clean/scan",
+  "candidates": [
+    {
+      "iterations": 1000,
+      "forms": [
+        "float",
+        "int"
+      ]
+    },
+    {
+      "iterations": 2500,
+      "continue_from": 1000,
+      "forms": [
+        "float",
+        "int"
+      ]
+    }
+  ],
+  "learning_rate": 0.0001,
+  "target_error_rate": -1,
+  "development_primary_policy": "designation-preserve8-psm13; names original PSM6; raw Unicode whitespace-collapse only",
+  "development_secondary_policy": "full PSM6 diagnostic reproduction only, never used to select model",
+  "selection_criterion": [
+    "maximum exact whole-line count on locked development",
+    "minimum development CER",
+    "prefer integer on an exact score tie"
+  ],
+  "rejection_policy": "No automatic product activation; independent raw blind plus real document and pair agreement gates required",
+  "model_shipping_allowed": false,
+  "limits": [
+    "Synthetic free fixture fonts are not ASCON/CAD fonts",
+    "No authentic paper scans in training",
+    "English model unchanged; unsupported Latin lines explicitly excluded from Russian LSTMF",
+    "Same fonts across train/development; disjoint text and normalized word families, not font holdout"
+  ]
+}

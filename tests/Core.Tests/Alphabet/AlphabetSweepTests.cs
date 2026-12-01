@@ -28,100 +28,219 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
         var coverage = AlphabetSamples.Coverage();
         var thin = coverage.Where(p => p.Value < 2).Select(p => $"{p.Key}: {p.Value}").ToArray();
         Assert.True(thin.Length == 0, "мало вхождений: " + string.Join(", ", thin));
-        foreach (var line in AlphabetSamples.Lines())
+        foreach (var line in AlphabetSamples.Lines(extended: true))
             Assert.True(Expected(line) is not null, $"эталон не проходит правила программы: {line.Text}");
     }
 
     [OcrFact]
-    public void Alphabet_sweep_reports_confusions_and_accepts_no_new_wrong_line()
-    {
-        var lines = AlphabetSamples.Lines();
-        var gost = ocr.Pair.GostPair() ?? throw new InvalidOperationException("нет пары для чертежного шрифта");
-        var outputRoot = Environment.GetEnvironmentVariable("DTR_ALPHABET_OUTPUT");
-        var stats = new SweepStats();
-        var wrong = new List<string>();
-        var runs = new List<object>();
+    public void Alphabet_sweep_reports_confusions_and_accepts_no_new_wrong_line() =>
+        Sweep(extended: false);
 
-        foreach (var font in AlphabetFont.All.Where(f => f.Available))
+    [ExtendedGostAlphabetFact]
+    public void Gost_a_and_b_extended_alphabet_compares_the_frozen_models() =>
+        Sweep(extended: true);
+
+    private void Sweep(bool extended)
+    {
+        var lines = AlphabetSamples.Lines(extended);
+        var reference = ocr.Pair;
+        var gost = reference.GostPair() ?? throw new InvalidOperationException("нет пары для чертежного шрифта");
+        using var candidate = extended && GostCandidate.IsConfigured ? GostCandidate.CreatePair() : null;
+        var candidateGost = candidate?.GostPair();
+        if (candidate is not null && candidateGost is null)
+            throw new InvalidOperationException("не удалось открыть модель-кандидат ГОСТ");
+
+        var outputRoot = Environment.GetEnvironmentVariable(extended ? "DTR_GOST_ALPHABET_OUTPUT" : "DTR_ALPHABET_OUTPUT");
+        if (extended && string.IsNullOrWhiteSpace(outputRoot))
+            throw new InvalidOperationException("Укажите DTR_GOST_ALPHABET_OUTPUT для отчета расширенного прогона.");
+        var baseline = new SweepResult();
+        var alternative = candidate is null ? null : new SweepResult();
+        var thirdOpinion = candidate is null ? null : new SweepResult();
+        var roles = lines.Select(l => l.Role == AlphabetRole.Name ? FieldRole.Name : FieldRole.Designation).ToArray();
+        var originalCount = AlphabetSamples.Lines().Count;
+        var fonts = AlphabetFont.All.Where(f => extended || !f.Extended).ToArray();
+        foreach (var font in fonts.Where(f => f.Available))
         foreach (var condition in AlphabetCondition.All)
         {
-            var crops = lines.Select((line, i) =>
-            {
-                using var bgr = AlphabetSamples.Render(line.Text, font, line.CapHeightMm, condition, seed: i + 1);
-                return FieldCrop.Prepare(bgr);
-            }).ToArray();
+            var crops = new List<Mat>(lines.Count);
             try
             {
-                if (!string.IsNullOrWhiteSpace(outputRoot))
-                    SaveSheet(Path.Combine(outputRoot, "samples", $"{font.Key}-{condition.Key}.png"), crops.Take(12).ToArray());
-                var roles = lines.Select(l => l.Role == AlphabetRole.Name ? FieldRole.Name : FieldRole.Designation).ToArray();
-                var standard = DocumentReader.ReadSeparateFields(crops, roles, ocr.Pair, CancellationToken.None);
-                var drafting = DocumentReader.ReadSeparateFields(crops, roles, gost, CancellationToken.None);
-                var outcomes = new List<object>();
                 for (var i = 0; i < lines.Count; i++)
                 {
                     var line = lines[i];
-                    var expected = Expected(line)!;
-                    var readings = new (string Pair, IOcrEngine Engine, OcrReading Reading)[]
-                    {
-                        ("standard", ocr.Pair.First, standard.First[i]), ("standard", ocr.Pair.Second, standard.Second[i]),
-                        ("gost", gost.First, drafting.First[i]), ("gost", gost.Second, drafting.Second[i]),
-                    };
-                    foreach (var (pair, engine, reading) in readings)
-                        stats.Add($"{pair}:{engine.Name}", font.Key, condition.Key, line, expected, Comparable(line, reading.Text));
-                    var (value, problem, by) = Accept(line, standard.First[i], standard.Second[i], ocr.Pair)
-                        is { Value: not null } first ? (first.Value, first.Problem, "standard")
-                        : Accept(line, drafting.First[i], drafting.Second[i], gost) is var second
-                            ? (second.Value, second.Problem, second.Value is null ? null : "gost") : default;
-                    // Третье мнение, как в программе: значение обычной пары со спорными буквами
-                    // читает модель чертежного шрифта; та же группа букв на том же месте — отказ.
-                    if (ocr.Pair.UseThirdOpinion && by == "standard" && value!.Any(DraftingConfusions.IsConfusable))
-                    {
-                        var opinion = Parse(line, drafting.First[i], gost.First);
-                        if (opinion.IsOk && !string.IsNullOrEmpty(opinion.Value) &&
-                            DraftingConfusions.Conflict(value, opinion.Value) is { } c)
-                        {
-                            stats.ThirdOpinion(font.Key, condition.Key, value == expected);
-                            (value, problem, by) = (null, $"третье мнение: «{c.Other}» вместо «{c.Accepted}»", null);
-                        }
-                    }
-                    var outcome = value is null ? Outcome.Refused : value == expected ? Outcome.Exact : Outcome.Wrong;
-                    stats.Outcome(font.Key, condition.Key, line.Role, outcome);
-                    if (outcome == Outcome.Wrong)
-                        wrong.Add($"{font.Key}/{condition.Key}: «{line.Text}» принято как «{value}» ({by})");
-                    outcomes.Add(new
-                    {
-                        line.Text, Role = line.Role.ToString(), Expected = expected, Accepted = value, AcceptedBy = by,
-                        Outcome = outcome.ToString(), Problem = problem,
-                        Readings = readings.Select(r => new { r.Pair, r.Engine.Name, r.Reading.Text, Confidence = r.Reading.MinConfidence }),
-                    });
+                    using var bgr = AlphabetSamples.Render(line.Text, font, line.CapHeightMm, condition, seed: i + 1);
+                    crops.Add(FieldCrop.Prepare(bgr));
                 }
-                runs.Add(new { Font = font.Key, Condition = condition.Key, Lines = outcomes });
+                if (!string.IsNullOrWhiteSpace(outputRoot))
+                {
+                    var samples = Path.Combine(outputRoot, "samples");
+                    SaveSheet(Path.Combine(samples, $"{font.Key}-{condition.Key}.png"), crops.Take(12).ToArray());
+                    if (extended)
+                        SaveSheet(Path.Combine(samples, $"{font.Key}-{condition.Key}-extended.png"), crops.Skip(originalCount).ToArray());
+                }
+
+                // Одинаковые вырезки и ответы штатной пары для контрольной модели и кандидата.
+                // Специализированные пары делают собственную проверку PaddleOCR и его повторное чтение.
+                var standard = DocumentReader.ReadSeparateFields(crops, roles, reference, CancellationToken.None);
+                var drafting = DocumentReader.ReadSeparateFields(crops, roles, gost, CancellationToken.None);
+                Evaluate(baseline, font.Key, condition.Key, lines, standard, drafting, reference, gost, reference.UseThirdOpinion);
+                if (alternative is not null && thirdOpinion is not null)
+                {
+                    var changed = DocumentReader.ReadSeparateFields(crops, roles, candidateGost!, CancellationToken.None);
+                    Evaluate(alternative, font.Key, condition.Key, lines, standard, changed, reference, candidateGost!, false);
+                    Evaluate(thirdOpinion, font.Key, condition.Key, lines, standard, changed, reference, candidateGost!, true);
+                }
             }
             finally { foreach (var crop in crops) crop.Dispose(); }
         }
 
-        foreach (var l in stats.Summary()) output.WriteLine(l);
-        foreach (var w in wrong) output.WriteLine("НЕВЕРНО: " + w);
+        foreach (var summary in baseline.Stats.Summary()) output.WriteLine(summary);
+        foreach (var wrong in baseline.Wrong) output.WriteLine("НЕВЕРНО: " + wrong);
         if (!string.IsNullOrWhiteSpace(outputRoot))
         {
             Directory.CreateDirectory(outputRoot);
-            File.WriteAllText(Path.Combine(outputRoot, "alphabet-report.json"), JsonSerializer.Serialize(new
-            {
-                Engines = stats.EngineTable(),
-                Letters = stats.LetterTable(),
-                Confusions = stats.ConfusionTable(),
-                SharedConfusions = stats.SharedConfusions(),
-                Outcomes = stats.OutcomeTable(),
-                ThirdOpinion = stats.ThirdOpinionTable(),
-                Wrong = wrong,
-                Runs = runs,
-            }, new JsonSerializerOptions
-            {
-                WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            }));
+            WriteReport(Path.Combine(outputRoot, "alphabet-report.json"), baseline, fonts, GostTesseractModel.Sha256);
         }
+        if (extended)
+        {
+            if (alternative is not null && thirdOpinion is not null)
+            {
+                var sha = Environment.GetEnvironmentVariable(GostCandidate.ShaVariable)!;
+                WriteReport(Path.Combine(outputRoot!, "alphabet-candidate-report.json"), alternative, fonts, sha);
+                WriteReport(Path.Combine(outputRoot!, "alphabet-candidate-third-opinion-report.json"), thirdOpinion, fonts, sha);
+                var passed = Compare(outputRoot!, "alphabet-model-comparison.json", baseline, alternative, false);
+                Compare(outputRoot!, "alphabet-third-opinion-comparison.json", baseline, thirdOpinion, true);
+                if (Environment.GetEnvironmentVariable("DTR_GOST_CANDIDATE_ENFORCE") == "1")
+                    Assert.True(passed, "Модель-кандидат не прошла сравнение. См. alphabet-model-comparison.json.");
+            }
+            return;
+        }
+        CheckBaseline(baseline, outputRoot);
+    }
+
+    private static void Evaluate(SweepResult result, string font, string condition, IReadOnlyList<AlphabetLine> lines,
+        (OcrReading[] First, OcrReading[] Second) standard, (OcrReading[] First, OcrReading[] Second) drafting,
+        OcrPair reference, OcrPair gost, bool useThirdOpinion)
+    {
+        var outcomes = new List<SweepLine>(lines.Count);
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var line = lines[i];
+            var expected = Expected(line)!;
+            var readings = new (string Pair, IOcrEngine Engine, OcrReading Reading)[]
+            {
+                ("standard", reference.First, standard.First[i]), ("standard", reference.Second, standard.Second[i]),
+                ("gost", gost.First, drafting.First[i]), ("gost", gost.Second, drafting.Second[i]),
+            };
+            foreach (var (pair, engine, reading) in readings)
+                result.Stats.Add($"{pair}:{engine.Name}", font, condition, i, RawText(line.Text), RawText(reading.Text));
+            var (value, problem) = Accept(line, standard.First[i], standard.Second[i], reference);
+            var by = value is null ? null : "standard";
+            if (value is null)
+            {
+                (value, problem) = Accept(line, drafting.First[i], drafting.Second[i], gost);
+                by = value is null ? null : "gost";
+            }
+            if (useThirdOpinion && by == "standard" && value is not null && value.Any(DraftingConfusions.IsConfusable))
+            {
+                var opinion = Parse(line, drafting.First[i], gost.First);
+                if (opinion.IsOk && !string.IsNullOrEmpty(opinion.Value) &&
+                    DraftingConfusions.Conflict(value, opinion.Value) is { } conflict)
+                {
+                    result.Stats.ThirdOpinion(font, condition, value == expected);
+                    (value, problem, by) = (null, $"третье мнение: «{conflict.Other}» вместо «{conflict.Accepted}»", null);
+                }
+            }
+            var outcome = value is null ? Outcome.Refused : value == expected ? Outcome.Exact : Outcome.Wrong;
+            result.Stats.Outcome(font, condition, line.Role, outcome);
+            if (outcome == Outcome.Wrong)
+                result.Wrong.Add($"{font}/{condition}: «{line.Text}» принято как «{value}» ({by})");
+            outcomes.Add(new(i, line.Text, line.Role.ToString(), line.CapHeightMm, expected, value, by,
+                outcome.ToString(), problem, readings.Select(r => new SweepReading(r.Pair, r.Engine.Name,
+                    r.Reading.Text, r.Reading.MinConfidence)).ToArray()));
+        }
+        result.Runs.Add(new(font, condition, outcomes));
+    }
+
+    private static string RawText(string text) => string.Join(" ",
+        text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    private sealed record SweepReading(string Pair, string Name, string Text, double Confidence);
+    private sealed record SweepLine(int Index, string Text, string Role, double CapHeightMm, string Expected, string? Accepted,
+        string? AcceptedBy, string Outcome, string? Problem, IReadOnlyList<SweepReading> Readings);
+    private sealed record SweepRun(string Font, string Condition, IReadOnlyList<SweepLine> Lines);
+    private sealed class SweepResult
+    {
+        public SweepStats Stats { get; } = new();
+        public List<string> Wrong { get; } = [];
+        public List<SweepRun> Runs { get; } = [];
+    }
+
+    private static readonly JsonSerializerOptions ReportJson = new()
+    {
+        WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    };
+
+    private static void WriteReport(string path, SweepResult result, IReadOnlyList<AlphabetFont> fonts, string specialistSha) =>
+        File.WriteAllText(path, JsonSerializer.Serialize(new
+        {
+            Scope = "Синтетические вырезки полей. Целые PDF с совмещением шаблона проверяются отдельно.",
+            GlyphScoring = "Исходный текст и ответ OCR, свёрнуты только пробелы. Регистр, Е/Ё, алфавит и знаки сохранены.",
+            FieldScoring = "Значение после правил распознавания поля и сверки пары.",
+            SpecialistSha256 = specialistSha,
+            TesseractVersion = TesseractEngine.Version(),
+            Fonts = fonts.Select(f => new { f.Key, File = Path.GetFileName(f.File), f.Sha256, f.SkewX, f.Available }),
+            FontConditions = result.Runs.Count,
+            FieldsEvaluated = result.Runs.Sum(run => run.Lines.Count),
+            Engines = result.Stats.EngineTable(),
+            Letters = result.Stats.LetterTable(),
+            Confusions = result.Stats.ConfusionTable(),
+            SharedConfusions = result.Stats.SharedConfusions(),
+            Outcomes = result.Stats.OutcomeTable(),
+            ThirdOpinion = result.Stats.ThirdOpinionTable(),
+            result.Wrong,
+            result.Runs,
+        }, ReportJson));
+
+    private bool Compare(string outputRoot, string file, SweepResult baseline, SweepResult candidate, bool useThirdOpinion)
+    {
+        var oldCases = baseline.Runs.SelectMany(run => run.Lines.Select(line => (Key: (run.Font, run.Condition, line.Index), Line: line)))
+            .ToDictionary(item => item.Key, item => item.Line);
+        var newCases = candidate.Runs.SelectMany(run => run.Lines.Select(line => (Key: (run.Font, run.Condition, line.Index), Line: line)))
+            .ToDictionary(item => item.Key, item => item.Line);
+        var newWrong = newCases.Where(item => item.Value.Outcome == nameof(Outcome.Wrong) &&
+                (oldCases[item.Key].Outcome != nameof(Outcome.Wrong) || oldCases[item.Key].Accepted != item.Value.Accepted))
+            .Select(item => new { item.Key.Font, item.Key.Condition, item.Value.Text, item.Value.Accepted }).ToArray();
+        var previousExact = baseline.Stats.Outcomes();
+        var nextExact = candidate.Stats.Outcomes();
+        var exactLosses = previousExact.Where(item => nextExact.GetValueOrDefault(item.Key) < item.Value)
+            .Select(item => new { item.Key, Before = item.Value, After = nextExact.GetValueOrDefault(item.Key) }).ToArray();
+        var exactBefore = previousExact.Values.Sum();
+        var exactAfter = nextExact.Values.Sum();
+        var passed = newWrong.Length == 0 && exactLosses.Length == 0 && candidate.Wrong.Count < baseline.Wrong.Count;
+        File.WriteAllText(Path.Combine(outputRoot, file), JsonSerializer.Serialize(new
+        {
+            Passed = passed,
+            UseThirdOpinion = useThirdOpinion,
+            ReferenceSha256 = GostTesseractModel.Sha256,
+            CandidateSha256 = Environment.GetEnvironmentVariable(GostCandidate.ShaVariable),
+            TestedLines = oldCases.Count,
+            ExactBefore = exactBefore, ExactAfter = exactAfter,
+            RefusedBefore = oldCases.Count - exactBefore - baseline.Wrong.Count,
+            RefusedAfter = newCases.Count - exactAfter - candidate.Wrong.Count,
+            WrongBefore = baseline.Wrong.Count, WrongAfter = candidate.Wrong.Count,
+            NewWrong = newWrong, ExactLosses = exactLosses,
+        }, ReportJson));
+        output.WriteLine($"ГОСТ (третье мнение: {useThirdOpinion}): неверных {baseline.Wrong.Count} → {candidate.Wrong.Count}, новых {newWrong.Length}, " +
+            $"точных {exactBefore} → {exactAfter}, групп с потерями: {exactLosses.Length}");
+        return passed;
+    }
+
+    private void CheckBaseline(SweepResult result, string? outputRoot)
+    {
+        var stats = result.Stats;
+        var wrong = result.Wrong;
         // Базовая линия: известные неверные принятия на чертежных шрифтах (их еще предстоит
         // устранить) и число точных строк по шрифтам. Новое неверное принятие или меньше точных
         // строк — провал; исправленное — подсказка обновить файл.
@@ -149,16 +268,8 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
 
     /// <summary>Эталон в форме программы: правила поля применяются к самому тексту строки.</summary>
     internal static string? Expected(AlphabetLine line) => line.Role == AlphabetRole.Name
-        ? FieldParser.CheckName([line.Text]).Value
+        ? FieldParser.CheckName(line.Text.Split('\n')).Value
         : FieldParser.ParseDesignationText(line.Text).Value;
-
-    /// <summary>Ответ движка в той же нормализации, что и эталон, но без проверки правил:
-    /// для подсчета ошибок по буквам нужен сам прочитанный текст.</summary>
-    private static string Comparable(AlphabetLine line, string raw)
-    {
-        var text = TextRules.JoinLines(raw.Split('\n'));
-        return line.Role == AlphabetRole.Name ? text : Designations.Prepare(text).Replace(" ", "").ToUpperInvariant();
-    }
 
     /// <summary>Приемка одной графы так же, как в программе: оба движка прочитали, правила
     /// поля пройдены, значения совпали (с допуском только для латинской B).</summary>
@@ -197,9 +308,9 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
     private sealed class SweepStats
     {
         private readonly Dictionary<string, (int Lines, int Exact, int Chars, int Errors)> _engines = [];
-        private readonly Dictionary<(string Engine, char Truth), (int Total, int Correct)> _letters = [];
-        private readonly Dictionary<(string Engine, char Truth, string Read), int> _confusions = [];
-        private readonly Dictionary<(string Font, string Condition, string Line, int Position), HashSet<string>> _shared = [];
+        private readonly Dictionary<(string Engine, string Font, string Condition, char Truth), (int Total, int Correct)> _letters = [];
+        private readonly Dictionary<(string Engine, string Font, string Condition, string Truth, string Read), int> _confusions = [];
+        private readonly Dictionary<(string Font, string Condition, int LineIndex, int Position), HashSet<string>> _shared = [];
         private readonly Dictionary<string, int[]> _outcomes = [];
         private readonly Dictionary<string, (int StoppedWrong, int StoppedCorrect)> _third = [];
 
@@ -214,7 +325,7 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
         public object ThirdOpinionTable() => _third.OrderBy(p => p.Key)
             .Select(p => new { Key = p.Key, p.Value.StoppedWrong, p.Value.StoppedCorrect }).ToArray();
 
-        public void Add(string engine, string font, string condition, AlphabetLine line, string expected, string read)
+        public void Add(string engine, string font, string condition, int lineIndex, string expected, string read)
         {
             var key = $"{engine}|{font}|{condition}";
             var e = _engines.GetValueOrDefault(key);
@@ -224,15 +335,22 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
             var position = 0;
             foreach (var (truth, readText) in ops)
             {
-                if (truth == '\0') continue;
+                if (truth == '\0')
+                {
+                    var insertion = (engine, font, condition, "", readText);
+                    _confusions[insertion] = _confusions.GetValueOrDefault(insertion) + 1;
+                    continue;
+                }
                 position++;
                 if (char.IsWhiteSpace(truth)) continue;
-                var l = _letters.GetValueOrDefault((engine, truth));
+                var glyph = (engine, font, condition, truth);
+                var l = _letters.GetValueOrDefault(glyph);
                 var ok = readText == truth.ToString();
-                _letters[(engine, truth)] = (l.Total + 1, l.Correct + (ok ? 1 : 0));
+                _letters[glyph] = (l.Total + 1, l.Correct + (ok ? 1 : 0));
                 if (ok) continue;
-                _confusions[(engine, truth, readText)] = _confusions.GetValueOrDefault((engine, truth, readText)) + 1;
-                var place = (font, condition, line.Text, position);
+                var substitution = (engine, font, condition, truth.ToString(), readText);
+                _confusions[substitution] = _confusions.GetValueOrDefault(substitution) + 1;
+                var place = (font, condition, lineIndex, position);
                 if (!_shared.TryGetValue(place, out var set)) _shared[place] = set = [];
                 set.Add($"{engine}={truth}>{readText}");
             }
@@ -277,7 +395,7 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
             foreach (var t in _third.OrderBy(p => p.Key))
                 yield return $"третье мнение {t.Key,-36} остановило неверных {t.Value.StoppedWrong,3}, верных {t.Value.StoppedCorrect,3}";
             foreach (var c in _confusions.OrderByDescending(p => p.Value).Take(40))
-                yield return $"путаница {c.Key.Engine,-26} {c.Key.Truth} → «{c.Key.Read}» {c.Value}";
+                yield return $"путаница {c.Key.Engine} | {c.Key.Font} | {c.Key.Condition}: «{c.Key.Truth}» → «{c.Key.Read}» ×{c.Value}";
             foreach (var s in SharedConfusions().Take(30))
                 yield return $"общая путаница пары: {s}";
         }
@@ -287,9 +405,9 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
             Key = p.Key, p.Value.Lines, p.Value.Exact, CharErrorRate = Math.Round((double)p.Value.Errors / Math.Max(1, p.Value.Chars), 4),
         }).ToArray();
 
-        public object LetterTable() => _letters.GroupBy(p => p.Key.Engine).OrderBy(g => g.Key).Select(g => new
+        public object LetterTable() => _letters.GroupBy(p => (p.Key.Engine, p.Key.Font, p.Key.Condition)).OrderBy(g => g.Key).Select(g => new
         {
-            Engine = g.Key,
+            g.Key.Engine, g.Key.Font, g.Key.Condition,
             Letters = g.OrderBy(p => p.Key.Truth).Select(p => new
             {
                 Letter = p.Key.Truth.ToString(), p.Value.Total, p.Value.Correct,
@@ -298,7 +416,7 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
         }).ToArray();
 
         public object ConfusionTable() => _confusions.OrderByDescending(p => p.Value)
-            .Select(p => new { p.Key.Engine, Truth = p.Key.Truth.ToString(), p.Key.Read, Count = p.Value }).ToArray();
+            .Select(p => new { p.Key.Engine, p.Key.Font, p.Key.Condition, p.Key.Truth, p.Key.Read, Count = p.Value }).ToArray();
 
         /// <summary>Одинаковая ошибка обоих движков одной пары в одном и том же месте строки:
         /// такую ошибку сверка движков не остановит.</summary>
@@ -323,6 +441,16 @@ public sealed class AlphabetSweepTests(OcrFixture ocr, ITestOutputHelper output)
         {
             Key = p.Key, Exact = p.Value[0], Refused = p.Value[1], Wrong = p.Value[2],
         }).ToArray();
+    }
+}
+
+public sealed class ExtendedGostAlphabetFactAttribute : FactAttribute
+{
+    public ExtendedGostAlphabetFactAttribute()
+    {
+        if (!OcrPlatform.Supported) Skip = OcrPlatform.Reason;
+        else if (!GostCandidate.IsConfigured && Environment.GetEnvironmentVariable("DTR_GOST_EXTENDED_ALPHABET") != "1")
+            Skip = "Для расширенного прогона укажите DTR_GOST_EXTENDED_ALPHABET=1 или модель-кандидат.";
     }
 }
 

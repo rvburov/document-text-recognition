@@ -1,0 +1,35 @@
+["lstmeval", "--model", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint", "--traineddata", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata", "--eval_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list"]
+/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint is not a recognition model, trying training checkpoint...
+Truth:Зарубцуются пролегание
+OCR  :Зарудцуются пролегание
+Truth:Изюбревый рулежный
+OCR  :Изюдревый рулежный
+Truth:Кубковый забагривший
+OCR  :Кудковый забагривший
+Truth:ИЩЕТ.730978.902 МЧ
+OCR  :ИЩЕТ.730978.902 МЧ
+Truth:ШКШР.633356.450Г3
+OCR  :ШКШР 633356.450ОГ3
+Truth:СКВОРЧАТ ЛЕГКОВЕСНОСТЬ
+OCR  :СКВОРУЧАТ ЛЕГКОВЕСНОСТЬ
+Truth:СГНИЕШЬ НАНОЧАСТИЦА
+OCR  :СПНИЕШЬ НАНОЧАСТИЦА
+Truth:Выхлестывать агностицизм
+OCR  :Выхлестывать дагностицизм
+Truth:Двуличность угнать
+OCR  :Двуличность цгнать
+Truth:ИБТП.785971.724 К3
+OCR  :ИБТП.785971.724 КЗ
+Truth:ФФВР.027753.391 ПЭ3
+OCR  :ФФВР.027753.391 ПЭЗ
+Truth:ТОКСОКАРОЗ ВЫКАЗАТЬ
+OCR  :ТОКСОКАРОЗ3 ВЫКАЗАТЬ
+Truth:Отплёвываться вскипятивший
+OCR  :Отплевываться вскипятивший
+Truth:Увлёкшись цветонос
+OCR  :Увлёкшись иветонос
+Truth:ГОЛОЛЕД ПЕРЕИЗВЕДАТЬ
+OCR  :ГОЛОЛЕД ПЕРЕИЗВЕДАТЬ
+Truth:ЩБДЛ.421149.951
+OCR  :ЩБ.ДЛ.421149.951
+BCER eval=0.336, BWER eval=2.043

@@ -24,6 +24,19 @@ def run(command):
         raise RuntimeError(f"{command!r}\n{result.stdout}")
     return result.stdout
 
+
+def line_box(image, width, height, geometry="ink", padding=2):
+    """Tesseract coordinates are bottom-up; include separate dots/diacritics in ink."""
+    if geometry == "full":
+        return 0, 0, width, height
+    from PIL import Image
+    with Image.open(image) as source:
+        ink = source.point(lambda value: 255 if value < 200 else 0).getbbox()
+    if ink is None:
+        raise ValueError(f"No ink in {image}")
+    return (max(0, ink[0] - padding), max(0, height - ink[3] - padding),
+            min(width, ink[2] + padding), min(height, height - ink[1] + padding))
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, required=True)
@@ -33,10 +46,17 @@ def main():
     parser.add_argument("--langdata", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--supplement-train", type=Path, action="append", default=[])
-    parser.add_argument("--box-geometry", choices=("full", "ink"), default="full")
+    parser.add_argument("--box-geometry", choices=("full", "ink"), default="ink",
+                        help="Ink bounds are the safe default; full padded frames are a diagnostic ablation.")
+    parser.add_argument("--allow-full-frame-ablation", action="store_true",
+                        help="Explicitly acknowledge the historical V4 full-frame training regression.")
     parser.add_argument("--box-padding", type=int, default=2)
     parser.add_argument("--charset", choices=("russian", "cyrillic-latin"), default="russian")
     args = parser.parse_args()
+    if args.box_geometry == "full" and not args.allow_full_frame_ablation:
+        parser.error("full-frame boxes caused the V4 regression; use ink+2 or explicitly --allow-full-frame-ablation")
+    if args.box_padding < 0 or args.box_padding > 32 or args.jobs < 1 or args.jobs > 8:
+        parser.error("require 0..32 box padding and 1..8 jobs")
     corpus, output = args.corpus.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     base = output / "base"
@@ -107,17 +127,7 @@ def main():
         stem.parent.mkdir(parents=True, exist_ok=True)
         # Line-level ground truth: every glyph has the same line rectangle, then a tab
         # line terminator. This is the tesstrain generate_line_box representation.
-        left, bottom, right, top = 0, 0, entry["width"], entry["height"]
-        if args.box_geometry == "ink":
-            from PIL import Image
-            with Image.open(image) as source:
-                ink = source.point(lambda value: 255 if value < 200 else 0).getbbox()
-            if ink is None:
-                raise ValueError(f"No ink in {image}")
-            left = max(0, ink[0] - args.box_padding)
-            right = min(entry["width"], ink[2] + args.box_padding)
-            bottom = max(0, entry["height"] - ink[3] - args.box_padding)
-            top = min(entry["height"], entry["height"] - ink[1] + args.box_padding)
+        left, bottom, right, top = line_box(image, entry["width"], entry["height"], args.box_geometry, args.box_padding)
         box = "".join(f"{char} {left} {bottom} {right} {top} 0\n" for char in entry["truth"])
         box += f"\t {left} {bottom} {right} {top} 0\n"
         # Tesseract reads the .box adjacent to the image; retain corpus files unchanged.

@@ -47,6 +47,11 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
         var corpora = RealCorpus.Discover();
         Assert.NotEmpty(corpora);
         var enforceBaseline = Environment.GetEnvironmentVariable("DTR_REAL_DOCS_BASELINE") == "enforce";
+        // Explicit research-only injection; normal regression tests keep the fixture-owned
+        // production pair and its packaged model/hash checks unchanged.
+        var useCandidate = Environment.GetEnvironmentVariable("DTR_REAL_DOCS_COMPARE_CANDIDATE") == "1";
+        using var candidatePair = useCandidate ? GostCandidate.CreatePair() : null;
+        var pair = candidatePair ?? ocr.Pair;
         var only = (Environment.GetEnvironmentVariable("DTR_REAL_DOCS_ONLY") ?? "")
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var outputRoot = Environment.GetEnvironmentVariable("DTR_REAL_DOCS_OUTPUT");
@@ -84,7 +89,7 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
                         var file = PrepareDocument(corpus, document, variant, Path.Combine(temp.Path, "Документы"));
                         var original = SHA256.HashData(File.ReadAllBytes(file));
                         var diagnostics = new List<RecognitionDiagnostic>();
-                        var result = DocumentReader.Read(file, templates, ocr.Pair, CancellationToken.None, diagnostics.Add);
+                        var result = DocumentReader.Read(file, templates, pair, CancellationToken.None, diagnostics.Add);
                         Assert.Equal(original, SHA256.HashData(File.ReadAllBytes(file)));
                         read++;
 
@@ -170,7 +175,9 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
                     OperatingSystem = RuntimeInformation.OSDescription,
                     DotNet = RuntimeInformation.FrameworkDescription,
                     Tesseract = TesseractEngine.Version(),
-                    Engines = new[] { ocr.Pair.First.Name, ocr.Pair.Second.Name },
+                    Engines = new[] { pair.First.Name, pair.Second.Name },
+                    ModelConfiguration = useCandidate ? "candidate" : "shipped",
+                    CandidateSha256 = useCandidate ? Environment.GetEnvironmentVariable(GostCandidate.ShaVariable) : null,
                     BaselineEnforced = enforceBaseline,
                 },
                 Failures = failures,
@@ -184,7 +191,7 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
         Assert.True(failures.Count == 0, "Реальные документы:\n" + string.Join("\n", failures));
     }
 
-    private static List<DocTemplate> PrepareTemplate(RealCorpus corpus, RealDocument template, string folder)
+    internal static List<DocTemplate> PrepareTemplate(RealCorpus corpus, RealDocument template, string folder)
     {
         Directory.CreateDirectory(folder);
         // Разметка создается заново рядом с копией: отпечаток PDF всегда совпадает.
@@ -198,7 +205,7 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
         return loads.Select(l => l.Template!).ToList();
     }
 
-    private static string PrepareDocument(RealCorpus corpus, RealDocument document, RealVariant variant, string folder)
+    internal static string PrepareDocument(RealCorpus corpus, RealDocument document, RealVariant variant, string folder)
     {
         Directory.CreateDirectory(folder);
         // Нейтральное имя: эталон нельзя получить из имени файла.
@@ -215,7 +222,7 @@ public sealed class RealDocumentTests(OcrFixture ocr, ITestOutputHelper output)
 
     private static string Describe(FieldValues v) => $"{v.Designation} | {v.Name} | {v.Type}";
 
-    private static List<string> SaveCrops(string? outputRoot, RealCorpus corpus, string key, List<RecognitionDiagnostic> diagnostics)
+    internal static List<string> SaveCrops(string? outputRoot, RealCorpus corpus, string key, List<RecognitionDiagnostic> diagnostics)
     {
         var names = new List<string>();
         if (string.IsNullOrWhiteSpace(outputRoot)) return names;

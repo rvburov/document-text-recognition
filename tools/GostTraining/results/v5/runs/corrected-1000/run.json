@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run": "corrected-1000",
+  "command": [
+    "lstmtraining",
+    "--continue_from",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus.lstm",
+    "--traineddata",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata",
+    "--model_output",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost",
+    "--train_listfile",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/train.list",
+    "--eval_listfile",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list",
+    "--max_iterations",
+    "1000",
+    "--learning_rate",
+    "0.0001",
+    "--max_image_MB",
+    "512",
+    "--target_error_rate",
+    "-1.0"
+  ],
+  "preparation_sha256": "6b116d2cc7844589b2e6bd5b3463a89f95eec255c3ab120a1a1d8312431ce92c",
+  "continue_from_sha256": "573d784865f1809222bd267702315cac9f046f748a5e94a9d7c1f7ac8e4f4054",
+  "training_seconds": 87.12485301399965,
+  "development_seconds": 11.639080416999604,
+  "checkpoint_sha256": "be52c02c1c2d94912a5f777afffd5e6fff546fa2994979b98f2892f18cb77d16",
+  "iterations_limit": 1000,
+  "last_reported_counters": {
+    "learning": 144,
+    "training": 1000,
+    "sample": 1000
+  },
+  "target_error_rate": -1.0,
+  "evaluation_used": false,
+  "inference_eng_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "status": "candidate only; no production replacement",
+  "models": {
+    "float": {
+      "path": "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/float/rus_gost.traineddata",
+      "sha256": "5b085d23373655f483958b94ba5e087b4e19f294a717beaf378a2d9a8893b441",
+      "bytes": 15301764
+    },
+    "int": {
+      "path": "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/int/rus_gost.traineddata",
+      "sha256": "ed40e3ea55ef2a49a7da135a81d6c0d8bcc967710e049dd219eb8268b0613395",
+      "bytes": 5053706
+    }
+  }
+}

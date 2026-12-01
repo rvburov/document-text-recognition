@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run": "corrected-2500",
+  "command": [
+    "lstmtraining",
+    "--continue_from",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-1000/rus_gost_checkpoint",
+    "--traineddata",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata",
+    "--model_output",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/rus_gost",
+    "--train_listfile",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/train.list",
+    "--eval_listfile",
+    "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list",
+    "--max_iterations",
+    "2500",
+    "--learning_rate",
+    "0.0001",
+    "--max_image_MB",
+    "512",
+    "--target_error_rate",
+    "-1.0"
+  ],
+  "preparation_sha256": "6b116d2cc7844589b2e6bd5b3463a89f95eec255c3ab120a1a1d8312431ce92c",
+  "continue_from_sha256": "be52c02c1c2d94912a5f777afffd5e6fff546fa2994979b98f2892f18cb77d16",
+  "training_seconds": 203.49515538600008,
+  "development_seconds": 11.05418949199975,
+  "checkpoint_sha256": "cb11fef5f80248a4d68bf3f9727a074f4162dd879cbddf4c17d09b2e44040274",
+  "iterations_limit": 2500,
+  "last_reported_counters": {
+    "learning": 68,
+    "training": 2500,
+    "sample": 2500
+  },
+  "target_error_rate": -1.0,
+  "evaluation_used": false,
+  "inference_eng_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "status": "candidate only; no production replacement",
+  "models": {
+    "float": {
+      "path": "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/float/rus_gost.traineddata",
+      "sha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "bytes": 15301764
+    },
+    "int": {
+      "path": "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/int/rus_gost.traineddata",
+      "sha256": "5b7a210741144047d55ae01b4587306bc566991e77b6a6e6e7c228572f1b0140",
+      "bytes": 5053706
+    }
+  }
+}

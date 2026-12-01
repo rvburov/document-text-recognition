@@ -1,0 +1,502 @@
+{
+  "manifestSha256": "3094fb77b835c51cfded28913bd95ad08a95b168c5c3e6b43e4891359a6d3383",
+  "requiredDocuments": 49,
+  "preparedDocuments": 49,
+  "missing": [],
+  "documents": [
+    {
+      "id": "01-can-sensor-pcb-nvct-dtn-0000-100-sb",
+      "sourceSha256": "0331b7ef6b22ed7012f115efaf706ac61a40b9c0e73e9e5cd56bbefa5b776294",
+      "producer": "AutoCAD 2024",
+      "embeddedPageFonts": [
+        "ISOCPEUR"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "02-dcdc-adaptor-nvct-evp150-2-1-2000-150-e3",
+      "sourceSha256": "529c2be2041296edf2c3b298762acb92442c0c2c315187ab49dadee0acaec703",
+      "producer": "KiCad (Eeschema)",
+      "embeddedPageFonts": [
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-BoldOblique",
+        "Helvetica-Oblique"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "03-kamaz-power-pcb-plata-silovaya-elp-mpst-76721-75",
+      "sourceSha256": "637645ea4fd01c65fdefc943377768e331ff2a0c66e0e4482e317487f6f4968f",
+      "producer": "KiCad (Eeschema)",
+      "embeddedPageFonts": [
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-BoldOblique",
+        "Helvetica-Oblique"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "04-moyka-hvu-e3",
+      "sourceSha256": "18e6814e79b1977efdfef26686189a82801f7cc98b39f677b05f053aa323e99c",
+      "producer": "KiCad (Eeschema)",
+      "embeddedPageFonts": [
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-BoldOblique",
+        "Helvetica-Oblique"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "05-mps-principialnaya-shema",
+      "sourceSha256": "a0deca4fb6a34a64fd6121b95e77c938b2ca44630efc31a167ad611ee6f0f0de",
+      "producer": "KiCad (Eeschema)",
+      "embeddedPageFonts": [
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-BoldOblique",
+        "Helvetica-Oblique"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "06-korpus-24-25-kursach-specifikaciya",
+      "sourceSha256": "fd7e520f80bf106e0ee84e204de5599ee8d771530663f35d9215bb83e2a1b26d",
+      "producer": "KOMPAS-3D (учебная)",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "GOSTypeAU"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "07-korpus-24-25-kursach-e3",
+      "sourceSha256": "bb7f52780ac73ae7fdda2c06c79a072c18420bb701787510fa8584d63e3bb893",
+      "producer": "unknown ECAD -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1",
+        "CIDFont+F2",
+        "CIDFont+F3"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "08-etz-shema-e3",
+      "sourceSha256": "6096556a7097f6b48355d7b4467eb63c9f77e1fa8be65bb6c91f0eaed1188a86",
+      "producer": "KiCad (likely) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "09-diplom-kryshka-korpusa-iu4-11-03-03-25-01-82-08",
+      "sourceSha256": "975619286a09c258671de3b3b9aa5bc974c08f198d050458b3f67d4144abe688",
+      "producer": "KOMPAS-3D v22",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "Symbol_A"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "10-diplom-pe3",
+      "sourceSha256": "48a0d146e4d6d6403996e45ff2f273f8051581ab6659283629c2f3953c6d6cb1",
+      "producer": "Microsoft Word",
+      "embeddedPageFonts": [
+        "Arial-ItalicMT",
+        "GOSTTypeB",
+        "TimesNewRomanPSMT"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "11-diplom-specifikaciya-sistema-monitoringa-raskach",
+      "sourceSha256": "6df8d189008a7fcd83a55fed52a524cd8e0e4ac05128b52b85015b6800987ceb",
+      "producer": "Microsoft Word",
+      "embeddedPageFonts": [
+        "Arial-ItalicMT",
+        "GOSTTypeB",
+        "TimesNewRomanPSMT"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "12-for-study-bcvku-rka-e3",
+      "sourceSha256": "bfa7b7847e3bd1e3de1e084bc6715482aeaf2db0e2e6d9759b2381e2e522f7d8",
+      "producer": "KOMPAS-3D",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "GOSTypeAU"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "13-for-study-rl5-08-01-00-001-sb",
+      "sourceSha256": "2403f354a392e1a57d46a4bf88de2826a8ec7e04746e96a8dbb54377f331a7e1",
+      "producer": "KOMPAS-3D",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "Symbol_A"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "14-student-chair-eskd-p8-21932-0-01-kolpak",
+      "sourceSha256": "7895f6833fc3d6154316a479390cb7dfbc389c009a0bef2d0a7d31af3f36d15f",
+      "producer": "KOMPAS-3D v22 (учебная версия)",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "GOSTypeAU"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "15-student-chair-eskd-p8-21932-0-sb",
+      "sourceSha256": "20fd22171119c1bc3f9b21f7ec375b23b4c6b8f0cb27af695a5575bed35703f8",
+      "producer": "KOMPAS-3D v22 (учебная версия)",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "GOSTypeAU"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "16-student-chair-eskd-p8-21932-0-sp",
+      "sourceSha256": "8ea88d5b2a09781feda78c6c49ef5977e19306ee9273c8c135bba9150a920aca",
+      "producer": "KOMPAS-3D v22 (учебная версия)",
+      "embeddedPageFonts": [
+        "GOSTTypeA",
+        "GOSTypeAU"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "17-rf-digital-attenuator-6ghz-gost-kursach-pe3-4",
+      "sourceSha256": "c560e835ad54fac1a12aa33361ef8985146b5f78609492b7931bd7239738b75b",
+      "producer": "Microsoft Excel",
+      "embeddedPageFonts": [
+        "Arial,Italic",
+        "GOSTTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "18-dds-generator-schematic",
+      "sourceSha256": "20eca82ea633156742a94d06b1aea157972adc659355c88e795a753a59d02d44",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Courier",
+        "Verdana"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "19-reis-pcb-reis-pcb",
+      "sourceSha256": "eb78637dfec51ee8c7df47c27b74eb6d83812df3df99864fe5734a12dd323b60",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Courier",
+        "GOST",
+        "GlavkonGOST"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "20-ir-motion-sensor-mgtu-469335-001-pe3-sistema-ele",
+      "sourceSha256": "81b4fa648adde75a49ac513e474f3c58d99bc44e3040fdfd65a6ce99a0761520",
+      "producer": "Microsoft Excel -> Acrobat PDFMaker",
+      "embeddedPageFonts": [
+        "GOSTTypeB"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "21-ir-motion-sensor-mgtu-469335-001-e3-sistema-elek",
+      "sourceSha256": "93df5b5040d79c8c74399653d20a4a0248f5b31f0cc5770f5154de73be6666d4",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Courier",
+        "GOST",
+        "GlavkonGOST"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "22-ir-motion-sensor-mgtu-731146-001-korpus",
+      "sourceSha256": "fa337ca1d9b1fa49a6bb3c17f70011c806b691244cf0a5a9235bb9f16ef55af4",
+      "producer": "SOLIDWORKS 2022",
+      "embeddedPageFonts": [
+        "GOSTTypeBU",
+        "GOSTtypeB"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "23-nucleo-f030r8-board-os-miem-467999-001pe3",
+      "sourceSha256": "7d2c44da55e7c871fb3204185ad6bc6a53d5e59537ffc5713b961e9223987030",
+      "producer": "Microsoft Excel 365",
+      "embeddedPageFonts": [
+        "CambriaMath",
+        "T-FLEXTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "24-nucleo-f030r8-board-os-miem-467999-001sb",
+      "sourceSha256": "990a4d790302533cf6e971d050ea8e39e33e9e622a0e7f99c09dbff31503bdd2",
+      "producer": "Altium Designer (exported via PDFsharp)",
+      "embeddedPageFonts": [
+        "Arial",
+        "Arial,Italic",
+        "T-FLEXTypeA,Italic"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "25-nucleo-f030r8-board-os-miem-687253-001",
+      "sourceSha256": "57e616f55cf41418532099909320a3007c6a6a11bc5e2dbbe4c2c51a7dfdec64",
+      "producer": "Microsoft Excel 365",
+      "embeddedPageFonts": [
+        "T-FLEXTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "26-adapter-usb-dmx512-principialnaya-elektricheskay",
+      "sourceSha256": "bc9d77285de95ad2f2e36a6a5aca4e8917de6950790271ae88f29add1f294777",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "GOST",
+        "Times"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "27-ucheba-sb-kd",
+      "sourceSha256": "0841ca037c303c3310948d9f9157fcf29ded1646d35ef230200a1cce79753b1f",
+      "producer": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "28-ucheba-spec-kd",
+      "sourceSha256": "5e6917b0025fca0c6a3884e9908662c84e42739048231e417ec733ffb58dc94c",
+      "producer": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "29-ucheba-kukozhuh-ch",
+      "sourceSha256": "93cc37bc8a2a56e901873f79f2fa070fbd017ec4960156fc3821c04d5a05f960",
+      "producer": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1",
+        "CIDFont+F2"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "30-microclimate-monitoring-device-sf-mei-pe-25-11-0",
+      "sourceSha256": "fa467b8c8617949bf5eb161a681923bad891f6dc7fa34c32811e11e33e065161",
+      "producer": "KOMPAS-3D v21",
+      "embeddedPageFonts": [
+        "GOSTTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "31-microclimate-monitoring-device-sf-mei-pe-25-11-0",
+      "sourceSha256": "4e871a8312d2239480ecccad11acc26fb08bb9946b2f6643aa78b46d209b5893",
+      "producer": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1",
+        "CIDFont+F2",
+        "CIDFont+F3"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "32-tu-tu",
+      "sourceSha256": "ce410fba1f5f773d864b26df6825ba5543d3d0c62446250456ee23b4c2d265b2",
+      "producer": "LaTeX (pdfTeX)",
+      "embeddedPageFonts": [
+        "TimesNewRomanPSMT-Regular"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "33-eth-switch-1gbit-gidr-123456-012-01-01-sb",
+      "sourceSha256": "532eaac3fc5504e70292a49a1366df6d4399b0fee0b2d4b0a30111f2c5607c6c",
+      "producer": "Altium Designer (PCB drawing)",
+      "embeddedPageFonts": [
+        "Arial",
+        "Arial,Italic",
+        "GOSTtypeB,Italic"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "34-xenon-flash-gidr-123456-001-01-01-e3",
+      "sourceSha256": "1cb1c87086ead550f89a1a9a4d2f0729e1e802d8d332a609fde686bd1c28459b",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Arial",
+        "Courier",
+        "GOST",
+        "Times"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "35-diploma-barchelor-mpsu-464414-22-01e3izme3",
+      "sourceSha256": "0f627937a8a407e7b3ffd0af353589f3a6217b4fbff487164627fdaac3b1f70a",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Times"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "36-diploma-barchelor-mpsu-687251-22-01izmsp",
+      "sourceSha256": "d1bf8cab1b62f15ac0add271824e26c6feb5ef77380137dcc51be1210bd86477",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "TimesNewRoman"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "37-dds-dds-48-52-sch",
+      "sourceSha256": "f90724878c73d035c21386eb04b9e1f038d7c6dde0c17a28e8a65d393c9c8008",
+      "producer": "KiCad 10 (Eeschema)",
+      "embeddedPageFonts": [
+        "Arial",
+        "KiCadStroke0",
+        "KiCadStroke1",
+        "KiCadStroke2",
+        "KiCadStroke3",
+        "KiCadStroke4"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "38-usb-rs485-dongle-kryshka-verhnyaya-xxxx-741374-0",
+      "sourceSha256": "f48802ea92f9a5421e0ec72f67c211a32754ad010eb5828f547bb4bff2e942fa",
+      "producer": "unknown (no Creator; KOMPAS-like GOST font)",
+      "embeddedPageFonts": [
+        "T-FLEXTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "39-usb-rs485-dongle-preobrazovatel-usb-rs485-xxxx-4",
+      "sourceSha256": "07a25bce3bb94d183b3229963864c15fa42a80cdf37f6991d5986584f2881b0d",
+      "producer": "Altium Designer",
+      "embeddedPageFonts": [
+        "Altium",
+        "Courier",
+        "Times"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "40-projectpractice44labs-1539140-01",
+      "sourceSha256": "c1205ab7cbe68fb1810083bcb45fa2d1d07c773e202b5a30287483ca974431df",
+      "producer": "AutoCAD (DWG TrueView 2027 plot)",
+      "embeddedPageFonts": [
+        "TimesNewRomanPS-BoldItalicMT",
+        "TimesNewRomanPS-ItalicMT"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "41-projectpractice44labs-260620-km3-18-00-00-00-sb",
+      "sourceSha256": "d7d5cc29d701bb70e312775d5721b72f0047475b214c785ccb092375ff86d513",
+      "producer": "KOMPAS-3D v18.1",
+      "embeddedPageFonts": [
+        "ArialUnicodeMS",
+        "GOSTTypeA",
+        "Symbol_A"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "42-projectpractice44labs-260620-km3-18-00-00-00-sp",
+      "sourceSha256": "21ba6c3b4114a3410e482b21b9db7653fb678f71beb3ddb44d342d7118a285ba",
+      "producer": "KOMPAS-3D v18.1",
+      "embeddedPageFonts": [
+        "GOSTTypeA"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "43-projectpractice44labs-260620-km3-18-00-00-01-os",
+      "sourceSha256": "2adf096f46a47ef316c141cbfb18f26c6de0815bd49d4a743ac33578c590d46a",
+      "producer": "KOMPAS-3D v18.1",
+      "embeddedPageFonts": [
+        "ArialUnicodeMS",
+        "GOSTTypeA",
+        "Symbol_A"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "44-itmo-works-specifikaciya-suir-06-06-00-sb",
+      "sourceSha256": "9987b75e3e72fa1cb3678a4e7100c77ab4a31f5c57d017af5886cb733f4fdf21",
+      "producer": "KOMPAS-3D (учебная) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "45-itmo-works-chertezh-suir-06-06-00-sb",
+      "sourceSha256": "4c35126d6be30847e84406d376bef28971a4bf148f9bfcb22838fab6383eea24",
+      "producer": "KOMPAS-3D (учебная) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "46-itmo-works-chertezh-suir-06-06-01-vilka",
+      "sourceSha256": "b3a4a4ea2a319d019f27bac7fa2bc0cf9e4a28db4fe00ef71fd5c529d368577b",
+      "producer": "KOMPAS-3D (учебная) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1",
+        "CIDFont+F2"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "47-etz-9-e3",
+      "sourceSha256": "48acafc5f3ba136ecdbc77b8604f594f4f8d311f0763fe644c014bfb9fc48a91",
+      "producer": "KiCad (likely) -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "48-nixietubeclock-acsd-687281-259-02sb",
+      "sourceSha256": "6a548d503a2b0753aa0c2eabe29eed2b55bf06a929c1984ad4ea8698fbeed763",
+      "producer": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)",
+      "embeddedPageFonts": [],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    },
+    {
+      "id": "49-diploma-e3",
+      "sourceSha256": "59adc9591d121310352469d9e2a6564067f9f584845f48256e4419dbc926e661",
+      "producer": "KOMPAS-3D -> Microsoft Print to PDF",
+      "embeddedPageFonts": [
+        "CIDFont+F1"
+      ],
+      "fontEvidence": "pdffonts on the declared title-block page; not a claim about a particular field"
+    }
+  ]
+}

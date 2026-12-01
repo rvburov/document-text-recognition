@@ -1,0 +1,5 @@
+["lstmeval", "--model", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/rus_gost_checkpoint", "--traineddata", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/base/rus_gost/rus_gost.traineddata", "--eval_listfile", "/workspace/document-text-recognition/artifacts/gost-v5/prepared/development.list"]
+/workspace/document-text-recognition/artifacts/gost-v5/prepared/runs/corrected-2500/rus_gost_checkpoint is not a recognition model, trying training checkpoint...
+Truth:Фединг магнезиальный
+OCR  :Фейдинг магнезиальный
+BCER eval=0.012, BWER eval=0.120

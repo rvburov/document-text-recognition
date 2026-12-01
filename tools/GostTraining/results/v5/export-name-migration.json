@@ -1,0 +1,7 @@
+{
+  "reason": "Old C# 05d is a custom numeric format with literal5d; source corrected to D5. Verified bijective renaming to frozen TSV indices.",
+  "files": 5840,
+  "raw_gt_and_png_unchanged": true,
+  "all_frozen_indices_verified": 2920,
+  "full_migration_receipt_sha256": "230648e8db0343f0c8d701a6ef2dac457d95444d1aed15a7662a23c6042dbf5c"
+}

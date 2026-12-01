@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "name": "gost-ab-v5-research",
+  "frozen_utc": "2026-12-01T19:25:18.285569+00:00",
+  "status": "Frozen research candidate; not the production rus_gost model",
+  "selected_model_sha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+  "model_bytes": 15301764,
+  "model_form": "float LSTM",
+  "languages": "rus_gost+eng",
+  "eng_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "eng_retrained": false,
+  "production_model_unchanged_sha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+  "base": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_best",
+    "commit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+    "rus_sha256": "b617eb6830ffabaaa795dd87ea7fd251adfe9cf0efe05eb9a2e8128b7728d6b6",
+    "license": "Apache-2.0",
+    "license_file": "tools/GostTraining/LICENSE.tesseract-best.txt"
+  },
+  "fonts": [
+    {
+      "File": "tests/Core.Tests/Fonts/GOST2.304-81TypeA-Slanted.ttf",
+      "Sha256": "e83689021a988a15736a70799aa166345499de548664079c58435d54d7cd973e",
+      "License": "OFL-1.1"
+    },
+    {
+      "File": "tests/Core.Tests/Fonts/OpenGOSTtypeA-Regular.ttf",
+      "Sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+      "License": "OFL-1.1"
+    },
+    {
+      "File": "tests/Core.Tests/Fonts/OpenGOSTtypeB-Regular.ttf",
+      "Sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+      "License": "OFL-1.1"
+    }
+  ],
+  "styles": [
+    "Metrolog A slanted",
+    "OpenGOST A synthetic15degree slant",
+    "OpenGOST B synthetic15degree slant",
+    "OpenGOST A upright",
+    "OpenGOST B upright"
+  ],
+  "font_holdout": false,
+  "cad_font_files_used": false,
+  "authentic_paper_scans_used": false,
+  "word_source": {
+    "repository": "LibreOffice/dictionaries",
+    "commit": "30dd499a102c930b6386d9b0b44ed13e9d4cf8d2",
+    "file": "ru_RU/ru_RU.dic",
+    "sha256": "f6047416a0204adbecf3a451b874ec8a97ee37e2cbc714466ef04d8dbcc0d6fc",
+    "license_notice": "LICENSE.word-source.txt",
+    "purpose": "Synthetic authored strings only; not a runtime lexicon"
+  },
+  "corpus": {
+    "authored_train": 2500,
+    "authored_development": 420,
+    "actual_russian_lstmf_train": 2403,
+    "actual_russian_lstmf_development": 416,
+    "unsupported_latin_lines_excluded_from_lstmf": 101,
+    "all_development_lines_scored": 420,
+    "raw_cyrillic_coverage": "All66uppercase/lowercase including ё/Ё in every font and split, audited after LSTMF preparation",
+    "ground_truth_normalization": "NFC authored text, preserve case/ё/Latin; raw OCR scoring collapses whitespace only",
+    "isolation": "Disjoint word families and complete line truths; existing Alphabet/real49/V3eval and opaque independent blind words reserved",
+    "truths_sha256": "dc970a5f14d035a3d241fbc443761f2842683b2ae5415f15e8a96aaf65696634",
+    "manifest_sha256": "2628a3b515d83a1c784fea88e2b8e3b2027e5311240cfdbd82c8e9aec2f3cd4a",
+    "preparation_sha256": "6b116d2cc7844589b2e6bd5b3463a89f95eec255c3ab120a1a1d8312431ce92c",
+    "preparation_audit_sha256": "9f0b3d225f9a5e927a0a547a676f6ef11e3b8f9c613ada95053b455452470f2a",
+    "renderer": "Application Skia+FieldCrop.Prepare, clean and synthetic scan,300dpi",
+    "realistic_scan_limit": "Synthetic blur/noise/JPEG does not substitute actual paper scans"
+  },
+  "geometry": {
+    "training": "bbox(gray<200)+2pixels, bottom-up line boxes including detached diacritics",
+    "application_default_changed": false,
+    "inference": "designation-preserve8-psm13; names original PSM6; raw Unicode whitespace-collapse only",
+    "geometry_guard_limit": "Standalone fixed known-line evaluation does not run production PDF alignment or KnownSingleLineRegion guards"
+  },
+  "training": {
+    "tesseract_version": "tesseract 5.5.0",
+    "learning_rate": 0.0001,
+    "target_error_rate": -1,
+    "run_iterations_limits": [
+      1000,
+      2500
+    ],
+    "trainer_counters_reset_on_continuation": true,
+    "sum_reported_training_samples": 3500,
+    "sum_reported_learning_updates": 212,
+    "sum_training_seconds": 290.62000839999973,
+    "stages": [
+      {
+        "Run": "corrected-1000",
+        "CheckpointSha256": "be52c02c1c2d94912a5f777afffd5e6fff546fa2994979b98f2892f18cb77d16",
+        "Counters": {
+          "learning": 144,
+          "training": 1000,
+          "sample": 1000
+        },
+        "Seconds": 87.12485301399965
+      },
+      {
+        "Run": "corrected-2500",
+        "CheckpointSha256": "cb11fef5f80248a4d68bf3f9727a074f4162dd879cbddf4c17d09b2e44040274",
+        "Counters": {
+          "learning": 68,
+          "training": 2500,
+          "sample": 2500
+        },
+        "Seconds": 203.49515538600008
+      }
+    ]
+  },
+  "development": {
+    "selected": {
+      "lines": 420,
+      "exact": 402,
+      "cer": 0.003783969728242174,
+      "single_engine_errors_at_confidence_0_30": 17
+    },
+    "baseline_v3": {
+      "lines": 420,
+      "exact": 225,
+      "cer": 0.07453273707143676,
+      "single_engine_errors_at_confidence_0_30": 190
+    },
+    "by_font": {
+      "gost-a-slanted": {
+        "lines": 84,
+        "exact": 78,
+        "cer": 0.004032258064516129,
+        "single_engine_errors_at_confidence_0_30": 6
+      },
+      "opengost-a-italic": {
+        "lines": 84,
+        "exact": 77,
+        "cer": 0.008144269924374637,
+        "single_engine_errors_at_confidence_0_30": 6
+      },
+      "opengost-a-upright": {
+        "lines": 84,
+        "exact": 80,
+        "cer": 0.006399069226294357,
+        "single_engine_errors_at_confidence_0_30": 4
+      },
+      "opengost-b-italic": {
+        "lines": 84,
+        "exact": 83,
+        "cer": 0.0005589714924538849,
+        "single_engine_errors_at_confidence_0_30": 1
+      },
+      "opengost-b-upright": {
+        "lines": 84,
+        "exact": 84,
+        "cer": 0.0,
+        "single_engine_errors_at_confidence_0_30": 0
+      }
+    },
+    "scope": "Single Tesseract model pair with unchanged English; not full program filename acceptance"
+  },
+  "selection": {
+    "file": "selection.json",
+    "sha256": "baae531c85a230cd6fc386222af7ff60668625f7a907e9745e1e74d7aa4fccdc",
+    "plan_sha256": "3e21f20060376cb44e5c5b8fef90a07230ad2ecb846f25e35f0f2e295c47f753",
+    "criterion": [
+      "maximum exact whole-line count on locked development",
+      "minimum development CER",
+      "prefer integer on an exact score tie"
+    ],
+    "blind_truths_read": false,
+    "blind_scores_used": false,
+    "further_training_after_this_freeze": false
+  },
+  "blind": {
+    "status_at_freeze": "Not evaluated; held by independent agent",
+    "authored_truths_seal_sha256": "55221d64e16922bdd8afc0af9f4c327f69c819384460e46d5efb4637fc01c282"
+  },
+  "promotion_requirements": [
+    "Independent raw Unicode blind comparison",
+    "Full A/B glyph sweep and ordinary font regression",
+    "Real PDFs and full production two-pair confirmation",
+    "Actual Windows runtime and latency/memory checks"
+  ],
+  "limits": [
+    "Same synthetic fixture fonts appear in train/development; no unseen CAD font claim",
+    "18development lines remain wrong;17errors exceed0.30 confidence",
+    "Do not infer false accepted filename rate from standalone exact strings",
+    "No automatic production model replacement"
+  ]
+}

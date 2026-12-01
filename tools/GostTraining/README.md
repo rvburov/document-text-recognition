@@ -1,5 +1,10 @@
 # Tesseract adaptation pilot for the pinned GOST Type A font
 
+The corrected five-style **GOST A/B V5 research experiment** is recorded under
+`results/v5/`. It uses the application's Skia/FieldCrop crop path, raw `ё/Ё`,
+word-family-disjoint development data, opaque independent blind reservations,
+and ink bounds plus two pixels. The candidate remains separate from application tessdata.
+
 The frozen V3 measurements and model identity are in [RESULTS.md](RESULTS.md); the earlier
 single-rasterizer pilot remains documented separately in [RESULTS-V2.md](RESULTS-V2.md).
 
@@ -33,7 +38,7 @@ python3 tools/GostTraining/fetch_langdata.py artifacts/gost-training/langdata
 python3 tools/GostTraining/prepare.py \
   --corpus artifacts/gost-corpus --output artifacts/gost-training \
   --base-data artifacts/tessdata-best --langdata artifacts/gost-training/langdata \
-  --charset russian --jobs 2
+  --charset russian --jobs 2 --box-geometry ink --box-padding 2
 python3 tools/GostTraining/train.py \
   --prepared artifacts/gost-training --base-data artifacts/tessdata-best \
   --run pilot-rus-500 --iterations 500 --learning-rate 0.0001
@@ -80,10 +85,13 @@ For a new blind experiment, keep evaluation files in separate custody and prepar
 variants, inference policies and the selection criterion before scoring development. Freeze
 the final model hash and policy before requesting the separate evaluation corpus.
 
-Training geometry is explicit. `--box-geometry full` uses the entire padded line image, useful
-for raw-line PSM 13. `--box-geometry ink --box-padding 2` uses image-derived ink bounds, leaving
-GT unchanged, and better matches normal PSM 6 line extraction. Keep different geometry experiments
-in separate output directories. `--supplement-train artifacts/gost-alphabet-v2/train` adds only
+Training geometry is explicit. The default is now `--box-geometry ink --box-padding 2`,
+which preserves GT while using the image's actual text bounds, including separate diacritics.
+Padded full-image boxes caused the V4 regression. Reproducing that ablation requires both
+`--box-geometry full --allow-full-frame-ablation`; it is not a production training default.
+Run `python3 tools/GostTraining/test_training_geometry.py` to verify coordinates, diacritics,
+and source immutability. Keep different geometry experiments in separate output directories.
+`--supplement-train artifacts/gost-alphabet-v2/train` adds only
 the separately frozen training alphabet supplement; it never adds development/evaluation lines.
 
 A synthetic font pilot is evidence about this pinned font/rendering distribution only. Keep

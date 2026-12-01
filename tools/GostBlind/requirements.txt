@@ -1,0 +1,4 @@
+fonttools==4.61.1
+Pillow==13.0.0
+pypdfium2==5.13.0
+reportlab==4.4.9

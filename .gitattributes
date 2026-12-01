@@ -10,3 +10,14 @@ ocr/onnx/cyrillic-model-manifest.json -text
 tools/OcrComparison/input-cases.json -text
 tools/OcrComparison/convert_recognizer.py -text
 docs/performance/ocr-upgrade-1.4.0/**/*.json -text
+tools/GostGlyphAudit/specimens.json -text
+tools/GostBlind/truths.json -text
+tools/GostBlind/seal.json -text
+tests/Core.Tests/Alphabet/extended-names.json -text
+tools/GostPaperScans/manifest.json -text
+tests/real-documents/manifest.json -text
+tools/GostTraining/results/v5/**/*.tsv -text
+tools/GostTraining/results/v5/**/*.txt -text
+tools/GostTraining/results/v5/**/*.traineddata binary
+docs/audit/gost-ab-evidence/*.json -text
+tests/Core.Tests/RealDocuments/frozen-page-fonts.json -text
