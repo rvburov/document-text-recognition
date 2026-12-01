@@ -1,0 +1,12 @@
+{
+  "ReferenceCommit": "619c4ad10e9226445c34dd3c16d21dbe41c2a292",
+  "PairedFields": 1722,
+  "RawReadingsCompared": 6888,
+  "OutcomeDifferences": 0,
+  "FieldDifferences": 0,
+  "IdenticalSampleSheets": 14,
+  "WrongCountBoth": 42,
+  "PristineReportSha256": "9664b3ff1dda9060d44c20043a5fd61b5d34e32635cfcf0b0d549e09f8e35cc6",
+  "RefactoredReportSha256": "5929e46e2084ae0cc65bef2b1530e44c7dc62f0aaebda97b026c05ced4231040",
+  "HistoricalGate": "Both local runs fail archived GitHub baseline with same reported changes. Refactor preserved all original inputs and outcomes."
+}

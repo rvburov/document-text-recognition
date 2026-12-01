@@ -1,0 +1,522 @@
+{
+  "scope": "Direct saved raster rectangles from actual paper scans. The application checks alignment and clipping separately.",
+  "source_corpus_manifest_sha256": "78b8b2215e1e2306baad656b4be44f74aa892872ccb444c1ccb42ecb461bb4bd",
+  "selection_sha256": "baae531c85a230cd6fc386222af7ff60668625f7a907e9745e1e74d7aa4fccdc",
+  "crop_manifest_sha256": "e3f91dcd2fb3ff89b5ec98c9794c14fa368dfaf6ffdbdd3238f029ca576c799b",
+  "model_sha256": {
+    "v3": {
+      "rus_gost": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "candidate": {
+      "rus_gost": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    }
+  },
+  "page_render_dpi": 300,
+  "roi_padding_pixels": 24,
+  "summary": {
+    "v3": {
+      "total": {
+        "strict": {
+          "images": 12,
+          "unique_texts": 4,
+          "exact": 0,
+          "character_errors": 139,
+          "truth_characters": 209,
+          "cer": 0.6650717703349283,
+          "median_ms": 32.15391400021872
+        },
+        "spacing_insensitive_exact": 0
+      },
+      "by_role": {
+        "Designation": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 33,
+            "truth_characters": 68,
+            "cer": 0.4852941176470588,
+            "median_ms": 34.78356849996089
+          },
+          "spacing_insensitive_exact": 0
+        },
+        "Name": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 57,
+            "truth_characters": 77,
+            "cer": 0.7402597402597403,
+            "median_ms": 28.794212999855517
+          },
+          "spacing_insensitive_exact": 0
+        },
+        "Type": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 49,
+            "truth_characters": 64,
+            "cer": 0.765625,
+            "median_ms": 27.949132000003374
+          },
+          "spacing_insensitive_exact": 0
+        }
+      }
+    },
+    "candidate": {
+      "total": {
+        "strict": {
+          "images": 12,
+          "unique_texts": 4,
+          "exact": 0,
+          "character_errors": 117,
+          "truth_characters": 209,
+          "cer": 0.5598086124401914,
+          "median_ms": 30.304767999950855
+        },
+        "spacing_insensitive_exact": 0
+      },
+      "by_role": {
+        "Designation": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 35,
+            "truth_characters": 68,
+            "cer": 0.5147058823529411,
+            "median_ms": 24.96679050000239
+          },
+          "spacing_insensitive_exact": 0
+        },
+        "Name": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 41,
+            "truth_characters": 77,
+            "cer": 0.5324675324675324,
+            "median_ms": 47.75668949991996
+          },
+          "spacing_insensitive_exact": 0
+        },
+        "Type": {
+          "strict": {
+            "images": 4,
+            "unique_texts": 4,
+            "exact": 0,
+            "character_errors": 41,
+            "truth_characters": 64,
+            "cer": 0.640625,
+            "median_ms": 30.366090999905282
+          },
+          "spacing_insensitive_exact": 0
+        }
+      }
+    }
+  },
+  "fields": [
+    {
+      "Id": "series-5-903-11-page-16-designation",
+      "CaseId": "series-5-903-11-page-16",
+      "Role": "Designation",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-16-designation.png",
+      "CropSha256": "a1115c7dc077c131aa9e67a15b88b63658e2fdf8eb47cfe324564775d06e3262",
+      "GroundTruthSha256": "f6c8cd5aadaec9a8881bb449f3c641e781677e1070162570d72c9dc601a53d62",
+      "SourcePdfSha256": "3c0fecc36a447c4d11b7270ba44e47e31068c83983c8f5cd90ddd6673bcaa545",
+      "Bounds": {
+        "x": 0.7288317256162915,
+        "y": 0.9055870368107121,
+        "width": 0.17749196141479098,
+        "height": 0.018481368098177797
+      },
+      "PixelRect": [
+        1417,
+        2532,
+        1762,
+        2584
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 16,
+      "truth": "Т016.006100.000СБ",
+      "v3": "-7016.006.100.000СБ`",
+      "candidate": "`ТО15.006100.000СБ`",
+      "line_confidence": {
+        "v3": 0.303541259765625,
+        "candidate": 0.30633552551269533
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-16-name",
+      "CaseId": "series-5-903-11-page-16",
+      "Role": "Name",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-16-name.png",
+      "CropSha256": "ecb312613799f0582358ba72951ef60a56f0ff82c9898bb6801002b11107842a",
+      "GroundTruthSha256": "0532011b884600b608533b9dfff1f7183265540334612cd6fdcb1cc8166ec8df",
+      "SourcePdfSha256": "3c0fecc36a447c4d11b7270ba44e47e31068c83983c8f5cd90ddd6673bcaa545",
+      "Bounds": {
+        "x": 0.7031082529474812,
+        "y": 0.929433963389006,
+        "width": 0.11489817792068596,
+        "height": 0.02026988759154984
+      },
+      "PixelRect": [
+        1367,
+        2599,
+        1590,
+        2655
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 16,
+      "truth": "Блок нижний",
+      "v3": "`блок низний",
+      "candidate": "`Блок нижний",
+      "line_confidence": {
+        "v3": 0.3904914855957031,
+        "candidate": 0.6109040832519531
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-16-type",
+      "CaseId": "series-5-903-11-page-16",
+      "Role": "Type",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-16-type.png",
+      "CropSha256": "8e41d61d73d1b1214c5ead5a88d4ebd7a7505860a496b5a9a6fb5f4f53ebc683",
+      "GroundTruthSha256": "7d6058e19d18f9110b45faf6b6e03efda7e09b88a1bf7c7b8d48cc77a2a43196",
+      "SourcePdfSha256": "3c0fecc36a447c4d11b7270ba44e47e31068c83983c8f5cd90ddd6673bcaa545",
+      "Bounds": {
+        "x": 0.6988210075026795,
+        "y": 0.9520885436383852,
+        "width": 0.1517684887459807,
+        "height": 0.014308155946976358
+      },
+      "PixelRect": [
+        1359,
+        2662,
+        1654,
+        2702
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 16,
+      "truth": "Сборочный чертеж",
+      "v3": "Сбоюоуный челтео",
+      "candidate": "Сбовоуный чевтёэж",
+      "line_confidence": {
+        "v3": 0.41176738739013674,
+        "candidate": 0.36263561248779297
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-29-designation",
+      "CaseId": "series-5-903-11-page-29",
+      "Role": "Designation",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-29-designation.png",
+      "CropSha256": "84b65e7a469e761c9a90b228ed7373a9e49651490734dbf1cfb270d539344a9d",
+      "GroundTruthSha256": "76fe394a0fcbcb15380f80e9bfcc720a88fc48b849e57b118c6f8eed4f596ece",
+      "SourcePdfSha256": "e1b3c50fc591e130f85559d17326546f4d6293042759e517d8b2e2d35c21029e",
+      "Bounds": {
+        "x": 0.7116836961350511,
+        "y": 0.8999002025715462,
+        "width": 0.197245668591737,
+        "height": 0.020680157858538318
+      },
+      "PixelRect": [
+        1335,
+        2394,
+        1705,
+        2449
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 29,
+      "truth": "Т016.006103.000СБ",
+      "v3": ":.1016.006+03.00066`",
+      "candidate": ":То?6.0061031000С5`",
+      "line_confidence": {
+        "v3": 0.0,
+        "candidate": 0.18891448974609376
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-29-name",
+      "CaseId": "series-5-903-11-page-29",
+      "Role": "Name",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-29-name.png",
+      "CropSha256": "44c4903983c2dfe2b8674c891085e452920a89aaca3da34e5bbc984cb1826155",
+      "GroundTruthSha256": "6a28bcfce1f7510552c73db78bfb4c825aa89da7804f9dd49579ca6bfdde2c34",
+      "SourcePdfSha256": "e1b3c50fc591e130f85559d17326546f4d6293042759e517d8b2e2d35c21029e",
+      "Bounds": {
+        "x": 0.7027987561083963,
+        "y": 0.9249670605818957,
+        "width": 0.14660151043980454,
+        "height": 0.02444018656009074
+      },
+      "PixelRect": [
+        1318,
+        2460,
+        1593,
+        2525
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 29,
+      "truth": "Трубопровод питательный",
+      "v3": "` Tpysonnobed -. путетельнымч --",
+      "candidate": "` 7рубопповод -. Оуитстельныйей ``",
+      "line_confidence": {
+        "v3": 0.0,
+        "candidate": 0.0
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-29-type",
+      "CaseId": "series-5-903-11-page-29",
+      "Role": "Type",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-29-type.png",
+      "CropSha256": "90a8ca14c9bbb422365023091d8a5bcb2900644081038a9ed5a3df86ca716081",
+      "GroundTruthSha256": "7d6058e19d18f9110b45faf6b6e03efda7e09b88a1bf7c7b8d48cc77a2a43196",
+      "SourcePdfSha256": "e1b3c50fc591e130f85559d17326546f4d6293042759e517d8b2e2d35c21029e",
+      "Bounds": {
+        "x": 0.7010217681030653,
+        "y": 0.9494072471419864,
+        "width": 0.15015548645046645,
+        "height": 0.011906757554916002
+      },
+      "PixelRect": [
+        1315,
+        2525,
+        1597,
+        2557
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 29,
+      "truth": "Сборочный чертеж",
+      "v3": "СдорбубЫый. уёотем.",
+      "candidate": "Сдороудый yen7eH.",
+      "line_confidence": {
+        "v3": 0.12423896789550781,
+        "candidate": 0.0
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-30-designation",
+      "CaseId": "series-5-903-11-page-30",
+      "Role": "Designation",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-30-designation.png",
+      "CropSha256": "508d6dfa1bd0534e06637793f0ec9dd3a2855501a2be792d24d8ff68fd17a3b3",
+      "GroundTruthSha256": "cb9663763fdebe7868bf06c5e4889527bc0d0ca23f5932227c350274bda8388a",
+      "SourcePdfSha256": "b3eb00d7a29fc1ea0a4818c5d4448d502e5bbcc6e40a021823f3b3c32d677253",
+      "Bounds": {
+        "x": 0.7074250122930668,
+        "y": 0.9064044446355383,
+        "width": 0.16784133748565808,
+        "height": 0.018128088892710763
+      },
+      "PixelRect": [
+        1799,
+        3250,
+        2226,
+        3315
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 30,
+      "truth": "Т016.006104.000СБ",
+      "v3": "TiM B06, 404.000-C6",
+      "candidate": "TiM B06, 404.000-C6",
+      "line_confidence": {
+        "v3": 0.36972751617431643,
+        "candidate": 0.36972751617431643
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-30-name",
+      "CaseId": "series-5-903-11-page-30",
+      "Role": "Name",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-30-name.png",
+      "CropSha256": "962756945df4d8558a8954ce8cbb67757c177a8195490dc8e77190d0f65df71f",
+      "GroundTruthSha256": "78b62003fb6a354f85d7ffe7087f90147ee4918283c90bf15a3d606e560793d6",
+      "SourcePdfSha256": "b3eb00d7a29fc1ea0a4818c5d4448d502e5bbcc6e40a021823f3b3c32d677253",
+      "Bounds": {
+        "x": 0.7290608097033273,
+        "y": 0.9324345209943024,
+        "width": 0.11407965907228323,
+        "height": 0.023241139606039442
+      },
+      "PixelRect": [
+        1854,
+        3344,
+        2144,
+        3427
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 30,
+      "truth": "Трубопровод всасывающий.",
+      "v3": "7РУбопеев.04.. 8е4сы ВЯЮЩИЙ.",
+      "candidate": "7РУБопвевод.. Велсы ВЯЮЩИЙ.",
+      "line_confidence": {
+        "v3": 0.033759384155273436,
+        "candidate": 0.08639495849609374
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-30-type",
+      "CaseId": "series-5-903-11-page-30",
+      "Role": "Type",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-30-type.png",
+      "CropSha256": "84f3098cd4e22780c37a57ba78dea8c9c92ba5fe11c5b51b3fa77d283e4b6da6",
+      "GroundTruthSha256": "7d6058e19d18f9110b45faf6b6e03efda7e09b88a1bf7c7b8d48cc77a2a43196",
+      "SourcePdfSha256": "b3eb00d7a29fc1ea0a4818c5d4448d502e5bbcc6e40a021823f3b3c32d677253",
+      "Bounds": {
+        "x": 0.7238157679069005,
+        "y": 0.9561404833924626,
+        "width": 0.12981478446156366,
+        "height": 0.011155747010898932
+      },
+      "PixelRect": [
+        1841,
+        3429,
+        2171,
+        3469
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 30,
+      "truth": "Сборочный чертеж",
+      "v3": "“СБоБ0ЧНЫЙ ЧЕРТЕЖ",
+      "candidate": "`СБовоЧНЫЙ ЧЕРТЕЖ",
+      "line_confidence": {
+        "v3": 0.11696243286132812,
+        "candidate": 0.2647442626953125
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-61-designation",
+      "CaseId": "series-5-903-11-page-61",
+      "Role": "Designation",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-61-designation.png",
+      "CropSha256": "ba4284ffa14e4d2838c91603ae5b639483f27b4b13f49b2c81ea12f1b959bc9b",
+      "GroundTruthSha256": "384636e7eef658a535e286f6c1de90972e621b5e14ca9ec8ddb1f3ab2606b1b8",
+      "SourcePdfSha256": "086eaab1df403331d4251900281235f8723ffcdf505b4c42f3df241282778714",
+      "Bounds": {
+        "x": 0.7183446571957999,
+        "y": 0.9015897015175399,
+        "width": 0.23100679431747992,
+        "height": 0.0188994506273329
+      },
+      "PixelRect": [
+        1939,
+        3499,
+        2562,
+        3572
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 61,
+      "truth": "Т016.006130.000СБ",
+      "v3": "THIS. 006138.000 CB:",
+      "candidate": "THIS. O06 436.000 CB:",
+      "line_confidence": {
+        "v3": 0.6281306076049805,
+        "candidate": 0.6170612716674805
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-61-name",
+      "CaseId": "series-5-903-11-page-61",
+      "Role": "Name",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-61-name.png",
+      "CropSha256": "33c214c313fba0f5d9209d5055515c80119e9cfada524515f75847933cb8e3d9",
+      "GroundTruthSha256": "408b251174c67ee546f0e0ea2a3ea3f1292c73c0f52e9bd23d13137e38dd8ec6",
+      "SourcePdfSha256": "086eaab1df403331d4251900281235f8723ffcdf505b4c42f3df241282778714",
+      "Bounds": {
+        "x": 0.7152563310685608,
+        "y": 0.9273616796457211,
+        "width": 0.1365040148239654,
+        "height": 0.015033653908105717
+      },
+      "PixelRect": [
+        1930,
+        3599,
+        2299,
+        3657
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 61,
+      "truth": "Металлоконструкция.",
+      "v3": "МЕталлокоНетРУЮЦЩИЯ:",
+      "candidate": "МеТаплоконствующияЯ:",
+      "line_confidence": {
+        "v3": 0.021370010375976564,
+        "candidate": 0.17920364379882814
+      }
+    },
+    {
+      "Id": "series-5-903-11-page-61-type",
+      "CaseId": "series-5-903-11-page-61",
+      "Role": "Type",
+      "Dpi": 300,
+      "Renderer": "PDFium paper scan saved rectangle",
+      "File": "series-5-903-11-page-61-type.png",
+      "CropSha256": "45217e4af4204f8d4534a7a79b68af9be93bf2a8c1b1106f43b8e7ee2a6e958d",
+      "GroundTruthSha256": "7d6058e19d18f9110b45faf6b6e03efda7e09b88a1bf7c7b8d48cc77a2a43196",
+      "SourcePdfSha256": "086eaab1df403331d4251900281235f8723ffcdf505b4c42f3df241282778714",
+      "Bounds": {
+        "x": 0.7195799876466955,
+        "y": 0.9428248665226299,
+        "width": 0.13588634959851761,
+        "height": 0.014174587970499674
+      },
+      "PixelRect": [
+        1942,
+        3659,
+        2309,
+        3714
+      ],
+      "OriginalSource": "https://meganorm.ru/Data2/1/4293843/4293843067.pdf",
+      "OriginalSha256": "8431857c45363c2d66e430c6b38e7ade9b6dfca7e5f7604d54c5e58ab0da9b14",
+      "OriginalPage": 61,
+      "truth": "Сборочный чертеж",
+      "v3": "“6 BOPOYHEIY УЕРТЕЖ `",
+      "candidate": "“6 Бовочный УЕРТЕЖ `",
+      "line_confidence": {
+        "v3": 0.34028076171875,
+        "candidate": 0.44505558013916013
+      }
+    }
+  ]
+}

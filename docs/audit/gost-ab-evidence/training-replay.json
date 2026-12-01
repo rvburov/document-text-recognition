@@ -1,0 +1,46 @@
+{
+  "checkedFiles": 10,
+  "comparedTo": "frozen first five training crops and ground truths",
+  "sampleFiles": [
+    {
+      "file": "train/train-00000-gost-a-slanted-clean.gt.txt",
+      "sha256": "583da17a14a915528e742750c9fa386dc4e68c0962ea2561851236e8955f0600"
+    },
+    {
+      "file": "train/train-00000-gost-a-slanted-clean.png",
+      "sha256": "0684db9226106ca5d1c293be48fcef5633578cb94fb2248431c63957334c2aa7"
+    },
+    {
+      "file": "train/train-00001-opengost-a-italic-scan.gt.txt",
+      "sha256": "30419dfdcf9e9e83085204de270a76ade7990849123cb92cfa05820bc1c04666"
+    },
+    {
+      "file": "train/train-00001-opengost-a-italic-scan.png",
+      "sha256": "d469b305bf0dba94a08ff522e21d27be9ca1a6bb5de9807f9157809e0fe21fbf"
+    },
+    {
+      "file": "train/train-00002-opengost-b-italic-clean.gt.txt",
+      "sha256": "f8a359fc8a8d274f30cb515c18f330753c1b376abd182a8647398fcba270385e"
+    },
+    {
+      "file": "train/train-00002-opengost-b-italic-clean.png",
+      "sha256": "296f46d67b8edf13068d408b7ed2b22a2bc643fdb10cf225b8c169ed97fe50b5"
+    },
+    {
+      "file": "train/train-00003-opengost-a-upright-scan.gt.txt",
+      "sha256": "9c543f5257b73ba6aadf1bb9b556b6460afd9dc8739fec21a87f8a6c04c80f63"
+    },
+    {
+      "file": "train/train-00003-opengost-a-upright-scan.png",
+      "sha256": "78bbf300819b4fd1c8a9f0c0fea29b196c397f473237698da9c53ebce6475d2c"
+    },
+    {
+      "file": "train/train-00004-opengost-b-upright-clean.gt.txt",
+      "sha256": "e460da672f81aeaafc0279b9e401a3dcafbd7f87e140a551332b65acce301d8d"
+    },
+    {
+      "file": "train/train-00004-opengost-b-upright-clean.png",
+      "sha256": "918bd81a84fef004c18bc068b93d497344646518c54f7649a21b82f23f994d40"
+    }
+  ]
+}

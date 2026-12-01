@@ -1,0 +1,7137 @@
+{
+  "provenance": {
+    "workflowRunId": 46726465281,
+    "testedCommit": "bebcef9e4abdb63be121c65611102399e139804e",
+    "artifactId": 15532388584,
+    "artifactUrl": "https://github.com/rvburov/document-text-recognition/actions/runs/46726465281/artifacts/15532388584"
+  },
+  "dataIntegrityPassed": true,
+  "scope": "Known 49-document regression corpus plus all explicitly supplied supplemental manifests; generated rasters are not real paper scans. Each profile runs in a separate process on identical frozen PDF bytes and saved regions.",
+  "comparisons": [
+    {
+      "configuration": "candidate",
+      "dataIntegrityPassed": true,
+      "candidateGatePassed": false,
+      "safetyPassed": false,
+      "errors": [],
+      "lostExactCases": [],
+      "lostExactRenames": [],
+      "improvedCases": [
+        "synthetic-8896A8C1/gost-ab-02/scan200-skew",
+        "synthetic-8896A8C1/gost-ab-03/scan300"
+      ],
+      "missingRequiredPartitions": [],
+      "shipped": {
+        "read": 183,
+        "exact": 22,
+        "refused": 158,
+        "wrong": 3,
+        "renamedExactly": 21,
+        "renameWrong": 3
+      },
+      "candidate": {
+        "read": 183,
+        "exact": 24,
+        "refused": 157,
+        "wrong": 2,
+        "renamedExactly": 23,
+        "renameWrong": 2
+      },
+      "byVariant": {
+        "scan200-skew": {
+          "shipped": {
+            "read": 61,
+            "exact": 5,
+            "refused": 54,
+            "wrong": 2,
+            "renamedExactly": 5,
+            "renameWrong": 2
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 6,
+            "refused": 54,
+            "wrong": 1,
+            "renamedExactly": 6,
+            "renameWrong": 1
+          }
+        },
+        "scan300": {
+          "shipped": {
+            "read": 61,
+            "exact": 6,
+            "refused": 54,
+            "wrong": 1,
+            "renamedExactly": 6,
+            "renameWrong": 1
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 7,
+            "refused": 53,
+            "wrong": 1,
+            "renamedExactly": 7,
+            "renameWrong": 1
+          }
+        },
+        "vector": {
+          "shipped": {
+            "read": 61,
+            "exact": 11,
+            "refused": 50,
+            "wrong": 0,
+            "renamedExactly": 10,
+            "renameWrong": 0
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 11,
+            "refused": 50,
+            "wrong": 0,
+            "renamedExactly": 10,
+            "renameWrong": 0
+          }
+        }
+      },
+      "finalAcceptedFieldAccuracy": {
+        "designation": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 25,
+            "acceptedWrong": 0,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 26,
+            "acceptedWrong": 0,
+            "refused": 145
+          }
+        },
+        "name": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 22,
+            "acceptedWrong": 3,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 24,
+            "acceptedWrong": 2,
+            "refused": 145
+          }
+        },
+        "type": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 25,
+            "acceptedWrong": 0,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 26,
+            "acceptedWrong": 0,
+            "refused": 145
+          }
+        }
+      },
+      "shippedMeasurementFailures": [
+        "synthetic-8896A8C1/gost-ab-06/scan200-skew: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "candidateMeasurementFailures": [
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "coverage": {
+        "heldOutFontDocuments": 0,
+        "actualPaperDocuments": 4,
+        "note": "Generated raster variants are not actual-paper evidence. Embedded page fonts do not identify a particular title-block field. Additional partitions require their own audited manifests."
+      },
+      "note": "Quality failure is retained in research reports; it never authorizes replacing the packaged model."
+    },
+    {
+      "configuration": "candidate-third-opinion",
+      "dataIntegrityPassed": true,
+      "candidateGatePassed": false,
+      "safetyPassed": false,
+      "errors": [],
+      "lostExactCases": [],
+      "lostExactRenames": [],
+      "improvedCases": [
+        "synthetic-8896A8C1/gost-ab-02/scan200-skew",
+        "synthetic-8896A8C1/gost-ab-03/scan300"
+      ],
+      "missingRequiredPartitions": [],
+      "shipped": {
+        "read": 183,
+        "exact": 22,
+        "refused": 158,
+        "wrong": 3,
+        "renamedExactly": 21,
+        "renameWrong": 3
+      },
+      "candidate": {
+        "read": 183,
+        "exact": 24,
+        "refused": 157,
+        "wrong": 2,
+        "renamedExactly": 23,
+        "renameWrong": 2
+      },
+      "byVariant": {
+        "scan200-skew": {
+          "shipped": {
+            "read": 61,
+            "exact": 5,
+            "refused": 54,
+            "wrong": 2,
+            "renamedExactly": 5,
+            "renameWrong": 2
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 6,
+            "refused": 54,
+            "wrong": 1,
+            "renamedExactly": 6,
+            "renameWrong": 1
+          }
+        },
+        "scan300": {
+          "shipped": {
+            "read": 61,
+            "exact": 6,
+            "refused": 54,
+            "wrong": 1,
+            "renamedExactly": 6,
+            "renameWrong": 1
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 7,
+            "refused": 53,
+            "wrong": 1,
+            "renamedExactly": 7,
+            "renameWrong": 1
+          }
+        },
+        "vector": {
+          "shipped": {
+            "read": 61,
+            "exact": 11,
+            "refused": 50,
+            "wrong": 0,
+            "renamedExactly": 10,
+            "renameWrong": 0
+          },
+          "candidate": {
+            "read": 61,
+            "exact": 11,
+            "refused": 50,
+            "wrong": 0,
+            "renamedExactly": 10,
+            "renameWrong": 0
+          }
+        }
+      },
+      "finalAcceptedFieldAccuracy": {
+        "designation": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 25,
+            "acceptedWrong": 0,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 26,
+            "acceptedWrong": 0,
+            "refused": 145
+          }
+        },
+        "name": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 22,
+            "acceptedWrong": 3,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 24,
+            "acceptedWrong": 2,
+            "refused": 145
+          }
+        },
+        "type": {
+          "shipped": {
+            "eligible": 171,
+            "acceptedCorrect": 25,
+            "acceptedWrong": 0,
+            "refused": 146
+          },
+          "candidate": {
+            "eligible": 171,
+            "acceptedCorrect": 26,
+            "acceptedWrong": 0,
+            "refused": 145
+          }
+        }
+      },
+      "shippedMeasurementFailures": [
+        "synthetic-8896A8C1/gost-ab-06/scan200-skew: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "candidateMeasurementFailures": [
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "coverage": {
+        "heldOutFontDocuments": 0,
+        "actualPaperDocuments": 4,
+        "note": "Generated raster variants are not actual-paper evidence. Embedded page fonts do not identify a particular title-block field. Additional partitions require their own audited manifests."
+      },
+      "note": "Quality failure is retained in research reports; it never authorizes replacing the packaged model."
+    }
+  ],
+  "profiles": [
+    {
+      "configuration": "shipped",
+      "selectedModelSha256": "C92B7C889F0BD4FB07CA90148C011BE7A1865BE2B8BBA036FA1A86D875A5ADD0",
+      "environment": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "dotNet": ".NET 10.0.15",
+        "tesseract": "5.3.4",
+        "processId": 3565
+      },
+      "flags": {
+        "usePdfText": true,
+        "useGostFallback": true,
+        "preferKnownLines": true,
+        "batchFields": false,
+        "useThirdOpinion": false
+      },
+      "coreAssemblySha256": "9050432625C5756B65CB794FF63F6A56BB47EB5376EDEB28C5807820D2209EC8",
+      "counts": {
+        "read": 183,
+        "exact": 22,
+        "refused": 158,
+        "wrong": 3,
+        "renamedExactly": 21,
+        "renameWrong": 3
+      },
+      "groups": {
+        "byPartitionAndVariant": [
+          {
+            "key": "actual-paper|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 2,
+              "refused": 4,
+              "wrong": 2,
+              "renamedExactly": 2,
+              "renameWrong": 2
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 2,
+              "refused": 5,
+              "wrong": 1,
+              "renamedExactly": 2,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byProducerAndVariant": [
+          {
+            "key": "Altium Designer (PCB drawing)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 0,
+              "refused": 8,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|vector",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 2,
+              "refused": 4,
+              "wrong": 2,
+              "renamedExactly": 2,
+              "renameWrong": 2
+            }
+          },
+          {
+            "key": "unknown|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 2,
+              "refused": 5,
+              "wrong": 1,
+              "renamedExactly": 2,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "unknown|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byDeclaredFontAndVariant": [
+          {
+            "key": "OpenGOST a-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 1,
+              "renamedExactly": 0,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 1,
+              "renamedExactly": 1,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 1,
+              "renamedExactly": 0,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byEmbeddedPageFontSetAndVariant": [
+          {
+            "key": "Altium;Courier;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan200-skew",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan300",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|vector",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan200-skew",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan300",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|vector",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "|scan200-skew",
+            "counts": {
+              "read": 14,
+              "exact": 2,
+              "refused": 10,
+              "wrong": 2,
+              "renamedExactly": 2,
+              "renameWrong": 2
+            }
+          },
+          {
+            "key": "|scan300",
+            "counts": {
+              "read": 14,
+              "exact": 2,
+              "refused": 11,
+              "wrong": 1,
+              "renamedExactly": 2,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "|vector",
+            "counts": {
+              "read": 14,
+              "exact": 5,
+              "refused": 9,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ]
+      },
+      "coverage": {
+        "heldOutFontDocuments": 0,
+        "actualPaperDocuments": 4,
+        "note": "Generated raster variants are not actual-paper evidence. Embedded page fonts do not identify a particular title-block field. Additional partitions require their own audited manifests."
+      },
+      "failures": [
+        "synthetic-8896A8C1/gost-ab-06/scan200-skew: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "reportSha256": "96045a10be7fe2869703cfb2b60c42b520e65721de94131a42d12c4ebe3687f8",
+      "wrongCases": [
+        {
+          "document": "gost-ab-06",
+          "variant": "scan200-skew",
+          "expected": {
+            "designation": "ЩЭФВ.960123.807СБ",
+            "name": "Ершик маслосъемный",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ЩЭФВ.960123.807СБ",
+            "name": "Ершик маслосьемный",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ЩЭФВ.960123.807СБ Ершик маслосьемный Сборочный чертеж.pdf"
+        },
+        {
+          "document": "gost-ab-08",
+          "variant": "scan300",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        },
+        {
+          "document": "gost-ab-08",
+          "variant": "scan200-skew",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        }
+      ]
+    },
+    {
+      "configuration": "candidate",
+      "selectedModelSha256": "2CDF32D605EDA10B273FA5E289375A951F2EE84C58D7D47655A288044FC264BC",
+      "environment": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "dotNet": ".NET 10.0.15",
+        "tesseract": "5.3.4",
+        "processId": 3676
+      },
+      "flags": {
+        "usePdfText": true,
+        "useGostFallback": true,
+        "preferKnownLines": true,
+        "batchFields": false,
+        "useThirdOpinion": false
+      },
+      "coreAssemblySha256": "9050432625C5756B65CB794FF63F6A56BB47EB5376EDEB28C5807820D2209EC8",
+      "counts": {
+        "read": 183,
+        "exact": 24,
+        "refused": 157,
+        "wrong": 2,
+        "renamedExactly": 23,
+        "renameWrong": 2
+      },
+      "groups": {
+        "byPartitionAndVariant": [
+          {
+            "key": "actual-paper|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byProducerAndVariant": [
+          {
+            "key": "Altium Designer (PCB drawing)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 0,
+              "refused": 8,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|vector",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "unknown|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "unknown|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byDeclaredFontAndVariant": [
+          {
+            "key": "OpenGOST a-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 1,
+              "renamedExactly": 1,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 1,
+              "renamedExactly": 0,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byEmbeddedPageFontSetAndVariant": [
+          {
+            "key": "Altium;Courier;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan200-skew",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan300",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|vector",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan200-skew",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan300",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|vector",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "|scan200-skew",
+            "counts": {
+              "read": 14,
+              "exact": 3,
+              "refused": 10,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "|scan300",
+            "counts": {
+              "read": 14,
+              "exact": 3,
+              "refused": 10,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "|vector",
+            "counts": {
+              "read": 14,
+              "exact": 5,
+              "refused": 9,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ]
+      },
+      "coverage": {
+        "heldOutFontDocuments": 0,
+        "actualPaperDocuments": 4,
+        "note": "Generated raster variants are not actual-paper evidence. Embedded page fonts do not identify a particular title-block field. Additional partitions require their own audited manifests."
+      },
+      "failures": [
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "reportSha256": "ff7fbbea202fa47fb4942203abb52e4ad8362ac5da887dfceeeda76b74fb7698",
+      "wrongCases": [
+        {
+          "document": "gost-ab-08",
+          "variant": "scan300",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        },
+        {
+          "document": "gost-ab-08",
+          "variant": "scan200-skew",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        }
+      ]
+    },
+    {
+      "configuration": "candidate-third-opinion",
+      "selectedModelSha256": "2CDF32D605EDA10B273FA5E289375A951F2EE84C58D7D47655A288044FC264BC",
+      "environment": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "dotNet": ".NET 10.0.15",
+        "tesseract": "5.3.4",
+        "processId": 3765
+      },
+      "flags": {
+        "usePdfText": true,
+        "useGostFallback": true,
+        "preferKnownLines": true,
+        "batchFields": false,
+        "useThirdOpinion": true
+      },
+      "coreAssemblySha256": "9050432625C5756B65CB794FF63F6A56BB47EB5376EDEB28C5807820D2209EC8",
+      "counts": {
+        "read": 183,
+        "exact": 24,
+        "refused": 157,
+        "wrong": 2,
+        "renamedExactly": 23,
+        "renameWrong": 2
+      },
+      "groups": {
+        "byPartitionAndVariant": [
+          {
+            "key": "actual-paper|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "actual-paper|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "regression-real|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "synthetic-gost-ab|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byProducerAndVariant": [
+          {
+            "key": "Altium Designer (PCB drawing)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (PCB drawing)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer (exported via PDFsharp)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 0,
+              "refused": 8,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium Designer|vector",
+            "counts": {
+              "read": 8,
+              "exact": 1,
+              "refused": 7,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD (DWG TrueView 2027 plot)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "AutoCAD 2024|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D (учебная)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v18.1|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21 (учебная версия) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v21|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan200-skew",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|scan300",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22 (учебная версия)|vector",
+            "counts": {
+              "read": 3,
+              "exact": 0,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D v22|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KOMPAS-3D|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (Eeschema)|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad (likely) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "KiCad 10 (Eeschema)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "LaTeX (pdfTeX)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel -> Acrobat PDFMaker|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel 365|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Excel|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Microsoft Word|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "SOLIDWORKS 2022|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (likely Altium/AutoCAD) -> Microsoft Print to PDF (rasterized)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown (no Creator; KOMPAS-like GOST font)|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD (Altium per repo) -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown ECAD -> Microsoft Print to PDF|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unknown|scan200-skew",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "unknown|scan300",
+            "counts": {
+              "read": 8,
+              "exact": 3,
+              "refused": 4,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "unknown|vector",
+            "counts": {
+              "read": 8,
+              "exact": 5,
+              "refused": 3,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Гипротехмонтаж|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byDeclaredFontAndVariant": [
+          {
+            "key": "OpenGOST a-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST a-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 1,
+              "renamedExactly": 1,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 1,
+              "renamedExactly": 0,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "OpenGOST b-slanted|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "OpenGOST b-upright|vector",
+            "counts": {
+              "read": 2,
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 2,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan200-skew",
+            "counts": {
+              "read": 49,
+              "exact": 3,
+              "refused": 46,
+              "wrong": 0,
+              "renamedExactly": 3,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|scan300",
+            "counts": {
+              "read": 49,
+              "exact": 4,
+              "refused": 45,
+              "wrong": 0,
+              "renamedExactly": 4,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "unclassified|vector",
+            "counts": {
+              "read": 49,
+              "exact": 6,
+              "refused": 43,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Чертёжное письмо на бумаге|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          }
+        ],
+        "byEmbeddedPageFontSetAndVariant": [
+          {
+            "key": "Altium;Courier;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Altium;Courier;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial,Italic;GOSTTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial-ItalicMT;GOSTTypeB;TimesNewRomanPSMT|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;GOSTtypeB,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Arial,Italic;T-FLEXTypeA,Italic|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;Courier;GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Arial;KiCadStroke0;KiCadStroke1;KiCadStroke2;KiCadStroke3;KiCadStroke4|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ArialUnicodeMS;GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2;CIDFont+F3|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1;CIDFont+F2|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan200-skew",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|scan300",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CIDFont+F1|vector",
+            "counts": {
+              "read": 6,
+              "exact": 0,
+              "refused": 6,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "CambriaMath;T-FLEXTypeA|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;GOST;GlavkonGOST|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Courier;Verdana|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOST;Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan200-skew",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|scan300",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;GOSTypeAU|vector",
+            "counts": {
+              "read": 5,
+              "exact": 0,
+              "refused": 5,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA;Symbol_A|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 0,
+              "refused": 2,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeBU;GOSTtypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "GOSTTypeB|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan200-skew",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|scan300",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Helvetica;Helvetica-Bold;Helvetica-BoldOblique;Helvetica-Oblique|vector",
+            "counts": {
+              "read": 4,
+              "exact": 0,
+              "refused": 4,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "ISOCPEUR|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan200-skew",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|scan300",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "T-FLEXTypeA|vector",
+            "counts": {
+              "read": 2,
+              "exact": 1,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPS-BoldItalicMT;TimesNewRomanPS-ItalicMT|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRomanPSMT-Regular|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "TimesNewRoman|vector",
+            "counts": {
+              "read": 1,
+              "exact": 1,
+              "refused": 0,
+              "wrong": 0,
+              "renamedExactly": 1,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan200-skew",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|scan300",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "Times|vector",
+            "counts": {
+              "read": 1,
+              "exact": 0,
+              "refused": 1,
+              "wrong": 0,
+              "renamedExactly": 0,
+              "renameWrong": 0
+            }
+          },
+          {
+            "key": "|scan200-skew",
+            "counts": {
+              "read": 14,
+              "exact": 3,
+              "refused": 10,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "|scan300",
+            "counts": {
+              "read": 14,
+              "exact": 3,
+              "refused": 10,
+              "wrong": 1,
+              "renamedExactly": 3,
+              "renameWrong": 1
+            }
+          },
+          {
+            "key": "|vector",
+            "counts": {
+              "read": 14,
+              "exact": 5,
+              "refused": 9,
+              "wrong": 0,
+              "renamedExactly": 5,
+              "renameWrong": 0
+            }
+          }
+        ]
+      },
+      "coverage": {
+        "heldOutFontDocuments": 0,
+        "actualPaperDocuments": 4,
+        "note": "Generated raster variants are not actual-paper evidence. Embedded page fonts do not identify a particular title-block field. Additional partitions require their own audited manifests."
+      },
+      "failures": [
+        "synthetic-8896A8C1/gost-ab-08/scan300: wrong accepted value/name",
+        "synthetic-8896A8C1/gost-ab-08/scan200-skew: wrong accepted value/name"
+      ],
+      "reportSha256": "7dd448b15acc5502187c6b5abf48cc6f722d0451bd4ef78ec61b396755719bc1",
+      "wrongCases": [
+        {
+          "document": "gost-ab-08",
+          "variant": "scan300",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        },
+        {
+          "document": "gost-ab-08",
+          "variant": "scan200-skew",
+          "expected": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка PACE",
+            "type": "Сборочный чертеж"
+          },
+          "actual": {
+            "designation": "ГЯЩК.674093.352СБ",
+            "name": "Съемная планка РАСЕ",
+            "type": "Сборочный чертеж"
+          },
+          "actualFileName": "ГЯЩК.674093.352СБ Съемная планка РАСЕ Сборочный чертеж.pdf"
+        }
+      ]
+    }
+  ],
+  "alphabetComparisons": [
+    {
+      "passed": false,
+      "useThirdOpinion": false,
+      "referenceSha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "candidateSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "testedLines": 2144,
+      "exactBefore": 1638,
+      "exactAfter": 1829,
+      "refusedBefore": 439,
+      "refusedAfter": 276,
+      "wrongBefore": 67,
+      "wrongAfter": 39,
+      "newWrong": [],
+      "exactLosses": [
+        {
+          "key": "liberation-serif|scan|Name",
+          "before": 112,
+          "after": 111
+        }
+      ]
+    },
+    {
+      "passed": false,
+      "useThirdOpinion": true,
+      "referenceSha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "candidateSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "testedLines": 2144,
+      "exactBefore": 1638,
+      "exactAfter": 1823,
+      "refusedBefore": 439,
+      "refusedAfter": 321,
+      "wrongBefore": 67,
+      "wrongAfter": 0,
+      "newWrong": [],
+      "exactLosses": [
+        {
+          "key": "liberation-serif|clean|Name",
+          "before": 109,
+          "after": 106
+        },
+        {
+          "key": "liberation-serif|scan|Name",
+          "before": 112,
+          "after": 108
+        }
+      ]
+    }
+  ]
+}

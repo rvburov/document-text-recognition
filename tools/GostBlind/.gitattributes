@@ -2,3 +2,4 @@
 truths.json -text
 seal.json -text
 render.py -text
+results/*.json -text

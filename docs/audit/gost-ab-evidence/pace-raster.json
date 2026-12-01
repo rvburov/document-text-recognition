@@ -1,0 +1,38 @@
+{
+  "case": "gost-ab-08, OpenGOST Type B +15°",
+  "visibleText": [
+    "Съёмная планка PACE",
+    "Съёмная планка РАСЕ"
+  ],
+  "originalPdfSha256": "a1d4bbca3a21210e4896b8038784b694fe99a66a38a804c7536784b9c563ec86",
+  "alternatePdfSha256": "2076bbd5bae0837db886c4ab826f7a68d461651bbf1822ffa309348405b6eb5e",
+  "vectorUnicodeVerified": true,
+  "rasterComparison": [
+    {
+      "dpi": 200,
+      "size": [
+        1654,
+        2339
+      ],
+      "differentPixels": 0,
+      "totalPixels": 3868706,
+      "rasterSha256": [
+        "b4106328fc5083a50f1abc662ad9902955482bcc5ed32607de583134093a6be3",
+        "b4106328fc5083a50f1abc662ad9902955482bcc5ed32607de583134093a6be3"
+      ]
+    },
+    {
+      "dpi": 300,
+      "size": [
+        2481,
+        3508
+      ],
+      "differentPixels": 0,
+      "totalPixels": 8703348,
+      "rasterSha256": [
+        "359392ac674964c659b91d7fc71955daa6403657752dc9f6b6a132a1d862d935",
+        "359392ac674964c659b91d7fc71955daa6403657752dc9f6b6a132a1d862d935"
+      ]
+    }
+  ]
+}

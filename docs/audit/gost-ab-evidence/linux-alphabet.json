@@ -1,0 +1,1461 @@
+{
+  "scope": "Синтетические вырезки полей. Целые PDF с совмещением шаблона проверяются отдельно.",
+  "profiles": [
+    {
+      "specialistSha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "tesseractVersion": "5.3.4",
+      "fonts": [
+        {
+          "key": "gost-a-slanted",
+          "file": "GOST2.304-81TypeA-Slanted.ttf",
+          "sha256": "e83689021a988a15736a70799aa166345499de548664079c58435d54d7cd973e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-a-italic",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-b-italic",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-a-upright",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-b-upright",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "dejavu-sans",
+          "file": "DejaVuSans.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-serif",
+          "file": "LiberationSerif-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-sans",
+          "file": "LiberationSans-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        }
+      ],
+      "fieldsEvaluated": 2144,
+      "outcomes": [
+        {
+          "key": "dejavu-sans|clean|Designation",
+          "exact": 14,
+          "refused": 4,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|clean|Name",
+          "exact": 114,
+          "refused": 2,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Designation",
+          "exact": 15,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Name",
+          "exact": 113,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Designation",
+          "exact": 6,
+          "refused": 12,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Name",
+          "exact": 94,
+          "refused": 13,
+          "wrong": 9
+        },
+        {
+          "key": "gost-a-slanted|scan|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|scan|Name",
+          "exact": 90,
+          "refused": 15,
+          "wrong": 11
+        },
+        {
+          "key": "liberation-sans|clean|Designation",
+          "exact": 8,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|clean|Name",
+          "exact": 109,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Name",
+          "exact": 110,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Designation",
+          "exact": 8,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Name",
+          "exact": 109,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Designation",
+          "exact": 7,
+          "refused": 11,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Name",
+          "exact": 112,
+          "refused": 4,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Designation",
+          "exact": 9,
+          "refused": 9,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Name",
+          "exact": 91,
+          "refused": 18,
+          "wrong": 7
+        },
+        {
+          "key": "opengost-a-italic|scan|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|scan|Name",
+          "exact": 86,
+          "refused": 19,
+          "wrong": 11
+        },
+        {
+          "key": "opengost-a-upright|clean|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|clean|Name",
+          "exact": 69,
+          "refused": 40,
+          "wrong": 7
+        },
+        {
+          "key": "opengost-a-upright|scan|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|scan|Name",
+          "exact": 65,
+          "refused": 45,
+          "wrong": 6
+        },
+        {
+          "key": "opengost-b-italic|clean|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|clean|Name",
+          "exact": 99,
+          "refused": 13,
+          "wrong": 4
+        },
+        {
+          "key": "opengost-b-italic|scan|Designation",
+          "exact": 8,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|scan|Name",
+          "exact": 97,
+          "refused": 15,
+          "wrong": 4
+        },
+        {
+          "key": "opengost-b-upright|clean|Designation",
+          "exact": 4,
+          "refused": 14,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|clean|Name",
+          "exact": 78,
+          "refused": 35,
+          "wrong": 3
+        },
+        {
+          "key": "opengost-b-upright|scan|Designation",
+          "exact": 7,
+          "refused": 11,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|scan|Name",
+          "exact": 81,
+          "refused": 33,
+          "wrong": 2
+        }
+      ],
+      "thirdOpinion": [],
+      "wrong": [
+        "gost-a-slanted/clean: «Подъемник винтовой» принято как «Подьемник винтовой» (standard)",
+        "gost-a-slanted/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "gost-a-slanted/clean: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "gost-a-slanted/clean: «Въезд» принято как «Вьезд» (gost)",
+        "gost-a-slanted/clean: «Гребенка» принято как «Греденка» (standard)",
+        "gost-a-slanted/clean: «Ёмкость разъёмная» принято как «Емкость разьемная» (gost)",
+        "gost-a-slanted/clean: «Трёхжильный кабель» принято как «Трехжильный кадель» (gost)",
+        "gost-a-slanted/clean: «Втулка разъёмная\nс дюймовой резьбой» принято как «Втулка разъемная с дюймовой резьдой» (gost)",
+        "gost-a-slanted/clean: «Гребёнка гибкая\nс подъёмным захватом» принято как «Греденка гидкая с подъемным захватом» (gost)",
+        "gost-a-slanted/scan: «Захват 19590» принято как «Захбат 19590» (gost)",
+        "gost-a-slanted/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "gost-a-slanted/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "gost-a-slanted/scan: «Червяк» принято как «Чербяк» (standard)",
+        "gost-a-slanted/scan: «Цепь приводная» принято как «Цепь прибодная» (gost)",
+        "gost-a-slanted/scan: «Въезд» принято как «Вьезд» (gost)",
+        "gost-a-slanted/scan: «Гребенка» принято как «Греденка» (standard)",
+        "gost-a-slanted/scan: «Ёмкость разъёмная» принято как «Емкость разьемная» (gost)",
+        "gost-a-slanted/scan: «Трёхжильный кабель» принято как «Трехжильный кадель» (gost)",
+        "gost-a-slanted/scan: «Втулка разъёмная\nс дюймовой резьбой» принято как «Втулка разьемная с дюймовой резьдой» (gost)",
+        "gost-a-slanted/scan: «Гребёнка гибкая\nс подъёмным захватом» принято как «Греденка гидкая с подъемным захватом» (gost)",
+        "opengost-a-italic/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-italic/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-a-italic/clean: «Разъем угловой» принято как «Разьем угловой» (standard)",
+        "opengost-a-italic/clean: «Гребенка» принято как «Греденка» (standard)",
+        "opengost-a-italic/clean: «Ёмкость разъёмная» принято как «Емкость разьемная» (gost)",
+        "opengost-a-italic/clean: «Трёхжильный кабель» принято как «Трехжильный кадель» (gost)",
+        "opengost-a-italic/clean: «Втулка разъёмная\nс дюймовой резьбой» принято как «Втулка разьемная с дюймовой резьдой» (gost)",
+        "opengost-a-italic/scan: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-italic/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-a-italic/scan: «Разъем угловой» принято как «Разьем угловой» (gost)",
+        "opengost-a-italic/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-a-italic/scan: «Червяк» принято как «Чербяк» (standard)",
+        "opengost-a-italic/scan: «Цепь приводная» принято как «Цепь прибодная» (gost)",
+        "opengost-a-italic/scan: «Въезд» принято как «Вьезд» (gost)",
+        "opengost-a-italic/scan: «Гребенка» принято как «Греденка» (standard)",
+        "opengost-a-italic/scan: «Ёмкость разъёмная» принято как «Емкость разьемная» (standard)",
+        "opengost-a-italic/scan: «Трёхжильный кабель» принято как «Трехжильный кадель» (gost)",
+        "opengost-a-italic/scan: «Гребёнка гибкая\nс подъёмным захватом» принято как «Греденка гидкая с подъемным захватом» (gost)",
+        "opengost-b-italic/clean: «Шайба стопорная» принято как «Шайда стопорная» (gost)",
+        "opengost-b-italic/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-b-italic/clean: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-b-italic/clean: «Трёхжильный кабель» принято как «Трехжильный кадель» (standard)",
+        "opengost-b-italic/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-b-italic/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-b-italic/scan: «Механизм подъема» принято как «Механизм подьема» (standard)",
+        "opengost-b-italic/scan: «Трёхжильный кабель» принято как «Трехжильный кадель» (standard)",
+        "opengost-a-upright/clean: «Шкаф управления» принято как «Шкаф упрабления» (gost)",
+        "opengost-a-upright/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-upright/clean: «Винт регулировочный» принято как «Винт регулиробочный» (standard)",
+        "opengost-a-upright/clean: «Крышка верхняя» принято как «Крышка берхняя» (standard)",
+        "opengost-a-upright/clean: «Модуль связи» принято как «Модуль сбязи» (gost)",
+        "opengost-a-upright/clean: «Червяк» принято как «Чербяк» (standard)",
+        "opengost-a-upright/clean: «Ёмкость разъёмная» принято как «Емкость разьемная» (standard)",
+        "opengost-a-upright/scan: «Шкаф управления» принято как «Шкаф упрабления» (standard)",
+        "opengost-a-upright/scan: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-upright/scan: «Крышка верхняя» принято как «Крышка берхняя» (standard)",
+        "opengost-a-upright/scan: «Модуль связи» принято как «Модуль сбязи» (standard)",
+        "opengost-a-upright/scan: «Основание» принято как «Оснобание» (gost)",
+        "opengost-a-upright/scan: «Червяк» принято как «Чербяк» (gost)",
+        "opengost-b-upright/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-b-upright/clean: «Модуль связи» принято как «Модуль сбязи» (gost)",
+        "opengost-b-upright/clean: «Червяк» принято как «Чербяк» (standard)",
+        "opengost-b-upright/scan: «Модуль связи» принято как «Модуль сбязи» (gost)",
+        "opengost-b-upright/scan: «Червяк» принято как «Чербяк» (gost)"
+      ],
+      "name": "alphabet-report",
+      "reportSha256": "775bc40f16bb71e8d43110604a93ae839ea184baf7c0868d314eec09858e66c8",
+      "gostTesseractLetterCounts": {
+        "0": {
+          "Correct": 285,
+          "Total": 290
+        },
+        "3": {
+          "Correct": 193,
+          "Total": 200
+        },
+        "Ё": {
+          "Correct": 41,
+          "Total": 70
+        },
+        "З": {
+          "Correct": 59,
+          "Total": 70
+        },
+        "Й": {
+          "Correct": 60,
+          "Total": 60
+        },
+        "О": {
+          "Correct": 97,
+          "Total": 100
+        },
+        "б": {
+          "Correct": 78,
+          "Total": 150
+        },
+        "в": {
+          "Correct": 161,
+          "Total": 340
+        },
+        "д": {
+          "Correct": 234,
+          "Total": 240
+        },
+        "з": {
+          "Correct": 177,
+          "Total": 180
+        },
+        "й": {
+          "Correct": 271,
+          "Total": 350
+        },
+        "о": {
+          "Correct": 777,
+          "Total": 830
+        },
+        "ъ": {
+          "Correct": 96,
+          "Total": 120
+        },
+        "ь": {
+          "Correct": 258,
+          "Total": 260
+        },
+        "ё": {
+          "Correct": 96,
+          "Total": 100
+        }
+      },
+      "gostTesseractConfusions": [
+        {
+          "Truth": "в",
+          "Read": "б",
+          "Count": 140
+        },
+        {
+          "Truth": "",
+          "Read": ".",
+          "Count": 84
+        },
+        {
+          "Truth": "б",
+          "Read": "д",
+          "Count": 63
+        },
+        {
+          "Truth": "о",
+          "Read": "o",
+          "Count": 49
+        },
+        {
+          "Truth": "й",
+          "Read": "u",
+          "Count": 34
+        },
+        {
+          "Truth": "Ё",
+          "Read": "Е",
+          "Count": 29
+        },
+        {
+          "Truth": "й",
+          "Read": "о",
+          "Count": 23
+        },
+        {
+          "Truth": "ъ",
+          "Read": "ь",
+          "Count": 23
+        },
+        {
+          "Truth": "в",
+          "Read": "b",
+          "Count": 18
+        },
+        {
+          "Truth": "в",
+          "Read": "6",
+          "Count": 14
+        },
+        {
+          "Truth": "З",
+          "Read": "3",
+          "Count": 11
+        },
+        {
+          "Truth": "й",
+          "Read": "и",
+          "Count": 8
+        },
+        {
+          "Truth": "",
+          "Read": "ч",
+          "Count": 7
+        },
+        {
+          "Truth": "",
+          "Read": " ",
+          "Count": 7
+        },
+        {
+          "Truth": "3",
+          "Read": "З",
+          "Count": 7
+        },
+        {
+          "Truth": "б",
+          "Read": "d",
+          "Count": 6
+        },
+        {
+          "Truth": "й",
+          "Read": "е",
+          "Count": 5
+        },
+        {
+          "Truth": "д",
+          "Read": "d",
+          "Count": 5
+        },
+        {
+          "Truth": "0",
+          "Read": "О",
+          "Count": 5
+        },
+        {
+          "Truth": "",
+          "Read": "о",
+          "Count": 4
+        },
+        {
+          "Truth": "б",
+          "Read": "ф",
+          "Count": 3
+        },
+        {
+          "Truth": "",
+          "Read": "б",
+          "Count": 3
+        },
+        {
+          "Truth": "о",
+          "Read": "0",
+          "Count": 3
+        },
+        {
+          "Truth": "О",
+          "Read": "O",
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "specialistSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "tesseractVersion": "5.3.4",
+      "fonts": [
+        {
+          "key": "gost-a-slanted",
+          "file": "GOST2.304-81TypeA-Slanted.ttf",
+          "sha256": "e83689021a988a15736a70799aa166345499de548664079c58435d54d7cd973e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-a-italic",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-b-italic",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-a-upright",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-b-upright",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "dejavu-sans",
+          "file": "DejaVuSans.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-serif",
+          "file": "LiberationSerif-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-sans",
+          "file": "LiberationSans-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        }
+      ],
+      "fieldsEvaluated": 2144,
+      "outcomes": [
+        {
+          "key": "dejavu-sans|clean|Designation",
+          "exact": 14,
+          "refused": 4,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|clean|Name",
+          "exact": 114,
+          "refused": 2,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Designation",
+          "exact": 15,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Name",
+          "exact": 113,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Designation",
+          "exact": 8,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Name",
+          "exact": 100,
+          "refused": 12,
+          "wrong": 4
+        },
+        {
+          "key": "gost-a-slanted|scan|Designation",
+          "exact": 7,
+          "refused": 11,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|scan|Name",
+          "exact": 96,
+          "refused": 16,
+          "wrong": 4
+        },
+        {
+          "key": "liberation-sans|clean|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|clean|Name",
+          "exact": 110,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Name",
+          "exact": 111,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Name",
+          "exact": 109,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Name",
+          "exact": 113,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Name",
+          "exact": 97,
+          "refused": 15,
+          "wrong": 4
+        },
+        {
+          "key": "opengost-a-italic|scan|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|scan|Name",
+          "exact": 91,
+          "refused": 19,
+          "wrong": 6
+        },
+        {
+          "key": "opengost-a-upright|clean|Designation",
+          "exact": 13,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|clean|Name",
+          "exact": 96,
+          "refused": 15,
+          "wrong": 5
+        },
+        {
+          "key": "opengost-a-upright|scan|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|scan|Name",
+          "exact": 96,
+          "refused": 16,
+          "wrong": 4
+        },
+        {
+          "key": "opengost-b-italic|clean|Designation",
+          "exact": 13,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|clean|Name",
+          "exact": 106,
+          "refused": 7,
+          "wrong": 3
+        },
+        {
+          "key": "opengost-b-italic|scan|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|scan|Name",
+          "exact": 104,
+          "refused": 8,
+          "wrong": 4
+        },
+        {
+          "key": "opengost-b-upright|clean|Designation",
+          "exact": 12,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|clean|Name",
+          "exact": 100,
+          "refused": 14,
+          "wrong": 2
+        },
+        {
+          "key": "opengost-b-upright|scan|Designation",
+          "exact": 12,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|scan|Name",
+          "exact": 106,
+          "refused": 10,
+          "wrong": 0
+        }
+      ],
+      "thirdOpinion": [],
+      "wrong": [
+        "gost-a-slanted/clean: «Подъемник винтовой» принято как «Подьемник винтовой» (standard)",
+        "gost-a-slanted/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "gost-a-slanted/clean: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "gost-a-slanted/clean: «Гребенка» принято как «Греденка» (standard)",
+        "gost-a-slanted/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "gost-a-slanted/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "gost-a-slanted/scan: «Червяк» принято как «Чербяк» (standard)",
+        "gost-a-slanted/scan: «Гребенка» принято как «Греденка» (standard)",
+        "opengost-a-italic/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-italic/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-a-italic/clean: «Разъем угловой» принято как «Разьем угловой» (standard)",
+        "opengost-a-italic/clean: «Гребенка» принято как «Греденка» (standard)",
+        "opengost-a-italic/scan: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-italic/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-a-italic/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-a-italic/scan: «Червяк» принято как «Чербяк» (standard)",
+        "opengost-a-italic/scan: «Гребенка» принято как «Греденка» (standard)",
+        "opengost-a-italic/scan: «Ёмкость разъёмная» принято как «Емкость разьемная» (standard)",
+        "opengost-b-italic/clean: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-b-italic/clean: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-b-italic/clean: «Трёхжильный кабель» принято как «Трехжильный кадель» (standard)",
+        "opengost-b-italic/scan: «Шпилька резьбовая» принято как «Шпилька резьдовая» (standard)",
+        "opengost-b-italic/scan: «Колесо зубчатое» принято как «Колесо зудчатое» (standard)",
+        "opengost-b-italic/scan: «Механизм подъема» принято как «Механизм подьема» (standard)",
+        "opengost-b-italic/scan: «Трёхжильный кабель» принято как «Трехжильный кадель» (standard)",
+        "opengost-a-upright/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-upright/clean: «Винт регулировочный» принято как «Винт регулиробочный» (standard)",
+        "opengost-a-upright/clean: «Крышка верхняя» принято как «Крышка берхняя» (standard)",
+        "opengost-a-upright/clean: «Червяк» принято как «Чербяк» (standard)",
+        "opengost-a-upright/clean: «Ёмкость разъёмная» принято как «Емкость разьемная» (standard)",
+        "opengost-a-upright/scan: «Шкаф управления» принято как «Шкаф упрабления» (standard)",
+        "opengost-a-upright/scan: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-a-upright/scan: «Крышка верхняя» принято как «Крышка берхняя» (standard)",
+        "opengost-a-upright/scan: «Модуль связи» принято как «Модуль сбязи» (standard)",
+        "opengost-b-upright/clean: «Вилка включения» принято как «Вилка бключения» (standard)",
+        "opengost-b-upright/clean: «Червяк» принято как «Чербяк» (standard)"
+      ],
+      "name": "alphabet-candidate-report",
+      "reportSha256": "4c7fe09ca19da2c00aa3aac2e252403adb2ed466113aa593ee0b5767071662bc",
+      "gostTesseractLetterCounts": {
+        "0": {
+          "Correct": 285,
+          "Total": 290
+        },
+        "3": {
+          "Correct": 198,
+          "Total": 200
+        },
+        "Ё": {
+          "Correct": 65,
+          "Total": 70
+        },
+        "З": {
+          "Correct": 63,
+          "Total": 70
+        },
+        "Й": {
+          "Correct": 60,
+          "Total": 60
+        },
+        "О": {
+          "Correct": 100,
+          "Total": 100
+        },
+        "б": {
+          "Correct": 150,
+          "Total": 150
+        },
+        "в": {
+          "Correct": 336,
+          "Total": 340
+        },
+        "д": {
+          "Correct": 240,
+          "Total": 240
+        },
+        "з": {
+          "Correct": 180,
+          "Total": 180
+        },
+        "й": {
+          "Correct": 350,
+          "Total": 350
+        },
+        "о": {
+          "Correct": 830,
+          "Total": 830
+        },
+        "ъ": {
+          "Correct": 120,
+          "Total": 120
+        },
+        "ь": {
+          "Correct": 260,
+          "Total": 260
+        },
+        "ё": {
+          "Correct": 100,
+          "Total": 100
+        }
+      },
+      "gostTesseractConfusions": [
+        {
+          "Truth": "З",
+          "Read": "3",
+          "Count": 7
+        },
+        {
+          "Truth": "0",
+          "Read": "О",
+          "Count": 5
+        },
+        {
+          "Truth": "в",
+          "Read": "6",
+          "Count": 4
+        },
+        {
+          "Truth": "",
+          "Read": " ",
+          "Count": 3
+        },
+        {
+          "Truth": "Ё",
+          "Read": "Е",
+          "Count": 3
+        },
+        {
+          "Truth": "3",
+          "Read": "З",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": "(",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": ".",
+          "Count": 2
+        },
+        {
+          "Truth": "Ё",
+          "Read": "E",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": "/",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Ш",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Ё",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "б",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "1",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "6",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Э",
+          "Count": 1
+        }
+      ]
+    },
+    {
+      "specialistSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "tesseractVersion": "5.3.4",
+      "fonts": [
+        {
+          "key": "gost-a-slanted",
+          "file": "GOST2.304-81TypeA-Slanted.ttf",
+          "sha256": "e83689021a988a15736a70799aa166345499de548664079c58435d54d7cd973e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-a-italic",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-b-italic",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": -0.268,
+          "available": true
+        },
+        {
+          "key": "opengost-a-upright",
+          "file": "OpenGOSTtypeA-Regular.ttf",
+          "sha256": "3caec4e2a004eacf8aea6883781015fc2df9b7c0154e974cec97f22299d7fc0e",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "opengost-b-upright",
+          "file": "OpenGOSTtypeB-Regular.ttf",
+          "sha256": "510f175c6856e7d9fc4ab2388266cf09860ef7e9ab10fc1baa6b64d09e4c63d9",
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "dejavu-sans",
+          "file": "DejaVuSans.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-serif",
+          "file": "LiberationSerif-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        },
+        {
+          "key": "liberation-sans",
+          "file": "LiberationSans-Regular.ttf",
+          "sha256": null,
+          "skewX": 0,
+          "available": true
+        }
+      ],
+      "fieldsEvaluated": 2144,
+      "outcomes": [
+        {
+          "key": "dejavu-sans|clean|Designation",
+          "exact": 14,
+          "refused": 4,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|clean|Name",
+          "exact": 114,
+          "refused": 2,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Designation",
+          "exact": 15,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "dejavu-sans|scan|Name",
+          "exact": 113,
+          "refused": 3,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Designation",
+          "exact": 8,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|clean|Name",
+          "exact": 100,
+          "refused": 16,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|scan|Designation",
+          "exact": 7,
+          "refused": 11,
+          "wrong": 0
+        },
+        {
+          "key": "gost-a-slanted|scan|Name",
+          "exact": 96,
+          "refused": 20,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|clean|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|clean|Name",
+          "exact": 110,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-sans|scan|Name",
+          "exact": 111,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|clean|Name",
+          "exact": 106,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Designation",
+          "exact": 11,
+          "refused": 7,
+          "wrong": 0
+        },
+        {
+          "key": "liberation-serif|scan|Name",
+          "exact": 110,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|clean|Name",
+          "exact": 97,
+          "refused": 19,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|scan|Designation",
+          "exact": 5,
+          "refused": 13,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-italic|scan|Name",
+          "exact": 91,
+          "refused": 25,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|clean|Designation",
+          "exact": 13,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|clean|Name",
+          "exact": 96,
+          "refused": 20,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|scan|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-a-upright|scan|Name",
+          "exact": 96,
+          "refused": 20,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|clean|Designation",
+          "exact": 13,
+          "refused": 5,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|clean|Name",
+          "exact": 106,
+          "refused": 10,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|scan|Designation",
+          "exact": 10,
+          "refused": 8,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-italic|scan|Name",
+          "exact": 104,
+          "refused": 12,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|clean|Designation",
+          "exact": 12,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|clean|Name",
+          "exact": 100,
+          "refused": 16,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|scan|Designation",
+          "exact": 12,
+          "refused": 6,
+          "wrong": 0
+        },
+        {
+          "key": "opengost-b-upright|scan|Name",
+          "exact": 106,
+          "refused": 10,
+          "wrong": 0
+        }
+      ],
+      "thirdOpinion": [
+        {
+          "key": "gost-a-slanted|clean",
+          "stoppedWrong": 4,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "gost-a-slanted|scan",
+          "stoppedWrong": 4,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "liberation-serif|clean",
+          "stoppedWrong": 0,
+          "stoppedCorrect": 3
+        },
+        {
+          "key": "liberation-serif|scan",
+          "stoppedWrong": 0,
+          "stoppedCorrect": 3
+        },
+        {
+          "key": "opengost-a-italic|clean",
+          "stoppedWrong": 4,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-a-italic|scan",
+          "stoppedWrong": 6,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-a-upright|clean",
+          "stoppedWrong": 5,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-a-upright|scan",
+          "stoppedWrong": 4,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-b-italic|clean",
+          "stoppedWrong": 3,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-b-italic|scan",
+          "stoppedWrong": 4,
+          "stoppedCorrect": 0
+        },
+        {
+          "key": "opengost-b-upright|clean",
+          "stoppedWrong": 2,
+          "stoppedCorrect": 0
+        }
+      ],
+      "wrong": [],
+      "name": "alphabet-candidate-third-opinion-report",
+      "reportSha256": "2b700dbf9b6bcc4abaccfc31341bc0173a199a50ff00902a27de4ee13f9c9e06",
+      "gostTesseractLetterCounts": {
+        "0": {
+          "Correct": 285,
+          "Total": 290
+        },
+        "3": {
+          "Correct": 198,
+          "Total": 200
+        },
+        "Ё": {
+          "Correct": 65,
+          "Total": 70
+        },
+        "З": {
+          "Correct": 63,
+          "Total": 70
+        },
+        "Й": {
+          "Correct": 60,
+          "Total": 60
+        },
+        "О": {
+          "Correct": 100,
+          "Total": 100
+        },
+        "б": {
+          "Correct": 150,
+          "Total": 150
+        },
+        "в": {
+          "Correct": 336,
+          "Total": 340
+        },
+        "д": {
+          "Correct": 240,
+          "Total": 240
+        },
+        "з": {
+          "Correct": 180,
+          "Total": 180
+        },
+        "й": {
+          "Correct": 350,
+          "Total": 350
+        },
+        "о": {
+          "Correct": 830,
+          "Total": 830
+        },
+        "ъ": {
+          "Correct": 120,
+          "Total": 120
+        },
+        "ь": {
+          "Correct": 260,
+          "Total": 260
+        },
+        "ё": {
+          "Correct": 100,
+          "Total": 100
+        }
+      },
+      "gostTesseractConfusions": [
+        {
+          "Truth": "З",
+          "Read": "3",
+          "Count": 7
+        },
+        {
+          "Truth": "0",
+          "Read": "О",
+          "Count": 5
+        },
+        {
+          "Truth": "в",
+          "Read": "6",
+          "Count": 4
+        },
+        {
+          "Truth": "",
+          "Read": " ",
+          "Count": 3
+        },
+        {
+          "Truth": "Ё",
+          "Read": "Е",
+          "Count": 3
+        },
+        {
+          "Truth": "3",
+          "Read": "З",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": "(",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": ".",
+          "Count": 2
+        },
+        {
+          "Truth": "Ё",
+          "Read": "E",
+          "Count": 2
+        },
+        {
+          "Truth": "",
+          "Read": "/",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Ш",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Ё",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "б",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "1",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "6",
+          "Count": 1
+        },
+        {
+          "Truth": "",
+          "Read": "Э",
+          "Count": 1
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "passed": true,
+      "useThirdOpinion": false,
+      "referenceSha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "candidateSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "testedLines": 2144,
+      "exactBefore": 1644,
+      "exactAfter": 1835,
+      "refusedBefore": 436,
+      "refusedAfter": 273,
+      "wrongBefore": 64,
+      "wrongAfter": 36,
+      "newWrong": [],
+      "exactLosses": []
+    },
+    {
+      "passed": false,
+      "useThirdOpinion": true,
+      "referenceSha256": "c92b7c889f0bd4fb07ca90148c011be7a1865be2b8bba036fa1a86d875a5add0",
+      "candidateSha256": "2cdf32d605eda10b273fa5e289375a951f2ee84c58d7d47655a288044fc264bc",
+      "testedLines": 2144,
+      "exactBefore": 1644,
+      "exactAfter": 1829,
+      "refusedBefore": 436,
+      "refusedAfter": 315,
+      "wrongBefore": 64,
+      "wrongAfter": 0,
+      "newWrong": [],
+      "exactLosses": [
+        {
+          "key": "liberation-serif|clean|Name",
+          "before": 109,
+          "after": 106
+        },
+        {
+          "key": "liberation-serif|scan|Name",
+          "before": 112,
+          "after": 110
+        }
+      ]
+    }
+  ]
+}

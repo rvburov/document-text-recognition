@@ -1,7 +1,7 @@
-# Tesseract adaptation pilot for the pinned GOST Type A font
+# Tesseract adaptation for GOST drafting fonts
 
 The corrected five-style **GOST A/B V5 research experiment** is recorded under
-`results/v5/`. It uses the application's Skia/FieldCrop crop path, raw `ё/Ё`,
+[results/v5](results/v5/README.md). It uses the application's Skia/FieldCrop crop path, raw `ё/Ё`,
 word-family-disjoint development data, opaque independent blind reservations,
 and ink bounds plus two pixels. The candidate remains separate from application tessdata.
 
