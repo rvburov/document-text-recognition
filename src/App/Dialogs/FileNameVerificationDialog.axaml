@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:q="using:DocumentTextRecognition.Quality"
+        x:Class="DocumentTextRecognition.Dialogs.FileNameVerificationDialog"
+        Title="Проверка имён PDF" Width="1160" Height="720" MinWidth="700" MinHeight="510"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Grid Margin="18,14" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="8" Margin="0,0,0,10">
+      <WrapPanel>
+        <TextBox Name="SearchBox" Watermark="Поиск по имени" Width="235" Margin="0,0,8,4"
+                 AutomationProperties.Name="Поиск по имени" />
+        <ComboBox Name="StatusFilter" MinWidth="210" Margin="0,0,8,4"
+                  AutomationProperties.Name="Фильтр результата" />
+        <Button Name="ExportExcel" Content="Сохранить Excel" Margin="0,0,8,4" />
+        <Button Name="ExportZip" Content="Архив для анализа" Margin="0,0,8,4" />
+      </WrapPanel>
+      <ProgressBar Name="ProgressBar" Height="5" IsIndeterminate="True" />
+      <TextBlock Name="ProgressText" Classes="hint" Text="Подготовка проверки…" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Grid Name="Body" Grid.Row="1" ColumnDefinitions="*,0" RowDefinitions="*,0">
+      <Border Classes="frame">
+        <Grid RowDefinitions="Auto,*">
+          <Border BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1" MinHeight="36">
+            <Grid Name="ColumnHeaders" ColumnDefinitions="1*,1*,150" Margin="0,0,14,0">
+              <TextBlock Text="Имя файла" Classes="muted" FontWeight="SemiBold" Margin="10,7" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="Результат OCR" Classes="muted" FontWeight="SemiBold"
+                         Margin="10,7" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="Результат" Classes="muted" FontWeight="SemiBold"
+                         Margin="10,7" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <ListBox Name="Table" Grid.Row="1" SelectionMode="Single"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   ScrollViewer.VerticalScrollBarVisibility="Visible"
+                   AutomationProperties.Name="Проверка имён PDF">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="q:FileNameVerificationRow">
+                <Border MinHeight="39" BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1">
+                  <Grid ColumnDefinitions="1*,1*,150">
+                    <TextBlock Text="{Binding OriginalName}" Classes="mono" TextWrapping="Wrap"
+                               ToolTip.Tip="{Binding OriginalName}" Margin="10,7" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding OcrName, TargetNullValue=—}" TextWrapping="Wrap"
+                               ToolTip.Tip="{Binding OcrName}" Margin="10,7" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Result}" TextWrapping="Wrap" FontWeight="SemiBold"
+                               Classes.muted="{Binding !IsMatch}" Margin="10,7" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Name="EmptyText" Grid.Row="1" Classes="muted" TextAlignment="Center" TextWrapping="Wrap"
+                     Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <Border Name="Details" Grid.Column="1" Classes="card" IsVisible="False" Padding="12">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="8">
+            <TextBlock Name="SelectedPath" Classes="hint" TextWrapping="Wrap" />
+            <StackPanel Spacing="4">
+              <TextBlock Text="Имя файла" Classes="muted" />
+              <SelectableTextBlock Name="OriginalDetail" TextWrapping="Wrap" />
+              <TextBlock Text="Результат OCR" Classes="muted" Margin="0,3,0,0" />
+              <SelectableTextBlock Name="OcrDetail" TextWrapping="Wrap" />
+              <TextBlock Name="DifferenceText" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+            <TextBlock Name="OcrReason" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            <UniformGrid Columns="2">
+              <Button Name="OpenPdf" Content="Открыть PDF" Classes="full" Margin="0,0,4,0" />
+              <Button Name="ReviewCrops" Content="Вырезки полей…" Classes="full" Margin="4,0,0,0" />
+            </UniformGrid>
+            <Expander Header="Обозначение, наименование и тип" IsExpanded="True" HorizontalAlignment="Stretch">
+              <StackPanel Name="FieldChecks" Spacing="5" />
+            </Expander>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Причина расхождения" Classes="muted" />
+              <ComboBox Name="ReviewCause" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Причина расхождения" />
+            </StackPanel>
+            <StackPanel Name="NameEditor" Spacing="4">
+              <TextBlock Text="Подтверждённое имя файла" Classes="muted" />
+              <TextBox Name="ConfirmedName" TextWrapping="Wrap"
+                       AutomationProperties.Name="Подтверждённое имя файла" />
+            </StackPanel>
+            <TextBlock Name="TrainingCount" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            <TextBlock Name="ReviewMessage" Classes="hint" TextWrapping="Wrap" IsVisible="False" />
+            <Button Name="SaveReview" Content="Сохранить решение" Classes="full accent" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+      <TextBlock Name="CountText" Classes="hint" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Name="CancelRun" Content="Остановить" MinWidth="110" />
+        <Button Name="CloseDialog" Content="Закрыть" MinWidth="100" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

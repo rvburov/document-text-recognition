@@ -201,7 +201,7 @@
     <!-- Нижняя строка: кнопки одной ширины. -->
     <Border Grid.Row="1" Background="{DynamicResource Brush.Card}" BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,1,0,0"
             Padding="16,10" MinHeight="52">
-      <Grid ColumnDefinitions="*,Auto,Auto" ui:Gap.Columns="10">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ui:Gap.Columns="10">
         <TextBlock Name="FootText" Classes="muted" FontSize="12.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                    Text="Файлы не удаляются: только переименовываются на месте." />
         <Button Name="StopButton" Grid.Column="1" Classes="big" IsEnabled="False" Click="OnStop">
@@ -210,7 +210,8 @@
             <TextBlock Text="Стоп" VerticalAlignment="Center" />
           </StackPanel>
         </Button>
-        <Button Name="RunButton" Grid.Column="2" Classes="big accent" Click="OnRun">
+        <Button Name="VerifyButton" Grid.Column="2" Classes="big" Click="OnVerify" Content="Проверить" />
+        <Button Name="RunButton" Grid.Column="3" Classes="big accent" Click="OnRun">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <ui:Icon Kind="Play" />
             <TextBlock Name="RunButtonText" Text="Запустить" VerticalAlignment="Center" />

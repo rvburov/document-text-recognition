@@ -27,7 +27,7 @@ internal static class QualityAuditRunner
     });
 
     internal static QualityAuditManifest Run(QualityAuditOptions options, CancellationToken ct,
-        Action<string>? progress = null)
+        Action<string>? progress = null, Action<int, int>? counts = null)
     {
         var source = Path.TrimEndingDirectorySeparator(Path.GetFullPath(options.SourceFolder));
         var templateFolder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(options.TemplatesFolder));
@@ -124,6 +124,7 @@ internal static class QualityAuditRunner
                 }
             }
             Notice($"Поиск завершён: найдено {found}, выбрано {selected}.");
+            counts?.Invoke(0, selected);
             if (selected > 0)
             {
                 stop.Token.ThrowIfCancellationRequested();
@@ -182,6 +183,7 @@ internal static class QualityAuditRunner
                                     log.WriteLine($"{DateTimeOffset.UtcNow:O} [{input.Id}] {outcome.Row.Status} {input.RelativePath}: {outcome.Row.Reason}");
                                     log.Flush();
                                     progress?.Invoke($"Прочитано {processed}/{selected}: {input.RelativePath} — {outcome.Row.Status}.");
+                                    counts?.Invoke(processed, selected);
                                 }
                                 if (outcome.ResetEngine)
                                 {

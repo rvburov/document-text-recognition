@@ -190,13 +190,13 @@ public partial class ProcessingPage : UserControl
         if (IsRunning) return;
         if (templates.Length == 0 || source.Length == 0)
         {
-            RunButton.IsEnabled = false;
+            RunButton.IsEnabled = VerifyButton.IsEnabled = false;
             FootText.Text = "Выберите папку шаблонов и папку с PDF";
             EmptyText.Text = "Пока нечего переименовывать. Выберите обе папки: здесь появится таблица, какой файл как переименован и почему пропущен.";
         }
         else
         {
-            RunButton.IsEnabled = true;
+            RunButton.IsEnabled = VerifyButton.IsEnabled = !_verificationOpen;
             FootText.Text = _all.Count > 0 && _finishedAt != default
                 ? $"{_finishedAt:dd.MM.yyyy HH:mm} · {source}{(RecursiveBox.IsChecked == true ? " и подпапки" : "")}"
                 : "Файлы не удаляются: только переименовываются на месте.";
@@ -232,6 +232,7 @@ public partial class ProcessingPage : UserControl
 
     private async void OnRun(object? sender, RoutedEventArgs e)
     {
+        if (IsRunning || _verificationOpen) return;
         var templates = _main.Settings.TemplatesFolder;
         var source = _main.Settings.SourceFolder;
         if (!Directory.Exists(templates))
@@ -300,7 +301,7 @@ public partial class ProcessingPage : UserControl
 
     private void SetRunning(bool running)
     {
-        RunButton.IsEnabled = !running;
+        RunButton.IsEnabled = VerifyButton.IsEnabled = !running;
         StopButton.IsEnabled = running;
         TemplatesBox.IsEnabled = SourceBox.IsEnabled = RecursiveBox.IsEnabled = !running;
         DownloadButton.IsEnabled = !running && _all.Count > 0;
